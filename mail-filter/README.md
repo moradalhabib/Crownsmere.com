@@ -1,13 +1,13 @@
 # Crownsmere inbox filter
 
-Every email sent to **hello@crownsmere.com** is read by Claude, which decides whether it deserves Alaa's attention:
+Every email sent to **hello@crownsmere.com** is read by Claude, which decides whether it deserves a person's attention:
 
-- **Genuine** (client enquiries, website form leads, solicitors, brokers, official business mail): forwarded to **Alaa's private inbox** with a one-line summary on top and the original attached. Pressing Reply answers the original sender.
+- **Genuine** (client enquiries, website form leads, solicitors, brokers, official business mail): forwarded to **the private inbox set in `forward_to`** with a one-line summary on top and the original attached. Pressing Reply answers the original sender.
 - **Junk** (spam, phishing, cold sales pitches, newsletters, unrelated mail): logged and not forwarded.
 
 Nothing is ever deleted. The hello@ mailbox keeps a copy of everything, so a wrongly filtered email can always be found there.
 
-**Safety:** when in doubt, the filter forwards. If Claude is unreachable, declines to answer, or is less than 75% sure an email is junk, the email goes to Alaa anyway, marked "Unfiltered" or with its confidence score.
+**Safety:** when in doubt, the filter forwards. If Claude is unreachable, declines to answer, or is less than 75% sure an email is junk, the email is forwarded anyway, marked "Unfiltered" or with its confidence score.
 
 ## Files
 
@@ -28,7 +28,7 @@ You need: Namecheap cPanel hosting, an Anthropic API key, and about 20 minutes.
 cPanel, **Email Accounts**, **Create**:
 
 - `hello@crownsmere.com` (the public address on the website and in the contact form)
-- Alaa's private inbox (already created). It is never shown on the website, and it should never be written into any file in this repository either, because the repository is public. It goes only in `config.php` on the server (step 4).
+- The private inbox that should receive genuine mail. It is never shown on the website, and it should never be written into any file in this repository either, because the repository is public. It goes only in `config.php` on the server (step 4).
 
 Then open **Email Deliverability** and click **Repair** on any record that shows a problem, so the SPF and DKIM records are valid. Mail forwarded by the filter is far less likely to land in spam.
 
@@ -66,7 +66,7 @@ chmod 600 config.php
 Edit `config.php` (File Manager, **Edit**):
 
 - paste your API key into `anthropic_api_key`
-- put Alaa's private address into `forward_to`
+- put that private address into `forward_to`
 
 `config.php` stays on the server only: it is git-ignored and must never be committed, so the private address never becomes public.
 
@@ -91,11 +91,11 @@ Save. cPanel now delivers each email to the hello@ mailbox *and* to the filter.
 
 ### 7. Test for real
 
-From a personal email account, send two emails to hello@crownsmere.com: one that reads like a client enquiry, and one that reads like a sales pitch. Within a minute or so, only the first should arrive in Alaa's private inbox, with the filter's summary on top. Both are recorded in `filter.log`.
+From a personal email account, send two emails to hello@crownsmere.com: one that reads like a client enquiry, and one that reads like a sales pitch. Within a minute or so, only the first should arrive in the private inbox, with the filter's summary on top. Both are recorded in `filter.log`.
 
 ### 8. Daily digest (recommended)
 
-Once a day, Alaa receives a short email listing anything the filter held back, so nothing important is missed. In cPanel, **Cron Jobs**, add:
+Once a day, the private inbox receives a short email listing anything the filter held back, so nothing important is missed. In cPanel, **Cron Jobs**, add:
 
 - **Common settings:** Once Per Day (or choose a time, e.g. minute `0`, hour `8`)
 - **Command:** `/usr/local/bin/php $HOME/crownsmere-filter/digest.php`
@@ -117,5 +117,5 @@ No email is sent on days when nothing was filtered. To switch it off, set `'dail
 | `composer: command not found` | Run `curl -sS https://getcomposer.org/installer \| php` then `php composer.phar install --no-dev`. |
 | Senders get a bounce mentioning "pipe" | The first line of `filter.php` must point at PHP. Run `which php`; if it is not `/usr/local/bin/php`, change line 1 to match. Also make sure the file is `chmod 755` and was uploaded with Unix (LF) line endings. |
 | Everything arrives marked "Unfiltered" | Claude could not be reached. Check the API key and billing, then look at `filter.log` for the error type. |
-| Nothing arrives at Alaa at all | Check `filter-error.log` in the same folder, then confirm `sendmail_path` in `config.php` (`which sendmail`). |
+| Nothing arrives in the private inbox at all | Check `filter-error.log` in the same folder, then confirm `sendmail_path` in `config.php` (`which sendmail`). |
 | Forwarded mail lands in spam | Run **Email Deliverability**, **Repair** in cPanel for SPF and DKIM. |

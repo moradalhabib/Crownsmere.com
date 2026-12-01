@@ -1,6 +1,6 @@
 # Crownsmere Brand Charter — London Property
 
-**Identity:** Crownsmere Estate. A private, commission-based London property introduction consultancy, with Alaa Qadir as the first point of contact and qualified appointed agents managing the relevant transactions.
+**Identity:** Crownsmere Estate. A private, commission-based London property introduction consultancy, with Crownsmere as the first point of contact and qualified appointed agents managing the relevant transactions.
 
 ## What the name should feel like
 
@@ -13,13 +13,13 @@ Crownsmere is dignified, rooted, composed and trustworthy. The visual identity s
 - **Approved original brand mark:** use the existing Crownsmere monogram and wordmark. Do not redraw it as a crown, coat of arms, royal crest or new symbol.
 - **Palette:** deep Oxford-style navy `#142438`, warm ivory `#f8f6f1`, parchment `#ebe6db`, restrained antique brass `#a98b5e`. Gold is an accent and never a glowing gradient.
 - **Type:** the existing Cinzel wordmark for CROWNSMERE, Cormorant Garamond for large editorial headings, and accessible Inter for functional text. All fonts self-hosted.
-- **Photography:** real architectural London heritage imagery, accurate authorised property photography on live listings. No generic AI homes, invented available listings or fake portraits of Alaa.
+- **Photography:** real architectural London heritage imagery, accurate authorised property photography on live listings. No generic AI homes, invented available listings or invented portraits of people.
 - **Composition:** composed margins, pale fine borders, an architectural framed hero, short editorial sections, clear property intent, compact content density and a distinctive, legible footer masthead.
 - **Voice:** precise, personal and understated: "London property, with distinction", "The Crownsmere approach", "Considered addresses, discreet introductions". Avoid repeated generic "beautifully premium" claims, simulated exclusivity or false agent/royal credentials.
 
 ## Functional integrity
 
-- Every property lead is prepared for Alaa Qadir first. The client must separately agree before sharing details with a partner agent.
+- Every property lead is prepared as an email to hello@crownsmere.com first. The client must separately agree before sharing details with a partner agent.
 - Clear sales and lettings roles. No suggestion that Crownsmere personally conducts conveyancing or tenancy administration.
 - The existing property-publication gate stays active. Never commit private owner information or invented available properties to the public GitHub repository.
 - Responsive design must work at 320px through desktop. Respect reduced motion, text contrast, keyboard focus visibility, native forms, and no third-party tracking.
@@ -37,7 +37,7 @@ These are pattern references, not assets or instructions to copy another brand.
 
 `tools/build.py`: wordmark, sitewide footer, Crownsmere-specific home narrative.
 
-`tools/property_pages.py`: Crownsmere Collection positioning and accurate Alaa-first process.
+`tools/property_pages.py`: Crownsmere Collection positioning and accurate Crownsmere-first process.
 
 `assets/editorial.css`: heritage visual rules; all other CSS remains for compatibility.
 

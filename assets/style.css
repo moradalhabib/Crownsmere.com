@@ -293,7 +293,7 @@ h2 { font-size: clamp(32px, 2.6vw + 20px, 52px); }
   .story-copy .lead { font-size: 30px; }
 }
 
-/* ---------- Profile (About Alaa) ---------- */
+/* ---------- Profile (About) ---------- */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .profile-hero { padding: 32px 0 8px; }
 .profile { display: grid; gap: 28px; }

@@ -10,7 +10,7 @@ Content-Type: multipart/alternative; boundary="b1"
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hello Alaa,
+Hello,
 
 We are thinking of selling our four-bedroom townhouse off the King=E2=80=99s =
 Road in the spring and would like a valuation. Could you call me on 07700 90=
@@ -21,5 +21,5 @@ Sarah
 --b1
 Content-Type: text/html; charset=UTF-8
 
-<p>Hello Alaa,</p><p>We are thinking of selling...</p>
+<p>Hello,</p><p>We are thinking of selling...</p>
 --b1--

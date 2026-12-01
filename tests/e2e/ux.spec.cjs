@@ -234,26 +234,27 @@ test('Crownsmere identity remains prominent and consistent sitewide', async ({pa
   await expect(page.locator('.crownsmere-hero-caption')).toContainText('Prime London');
 });
 
-test('about: Alaa Qadir profile covers how she works, with nothing invented', async ({page}) => {
+test('about: the firm, how it works, with no named person and nothing invented', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
-  await expect(page.locator('.tile[href="about.html"]')).toContainText('Meet Alaa');
+  await expect(page.locator('.tile[href="about.html"]')).toContainText('About us');
   await page.goto('/about.html');
-  await expect(page).toHaveTitle(/Alaa Qadir/);
-  await expect(page.locator('h1')).toContainText('Alaa');
+  await expect(page).toHaveTitle(/^About Crownsmere Estate/);
+  await expect(page.locator('h1')).toContainText('property consultancy');
   await expect(page.locator('#story-title')).toHaveText('Not a typical estate agency.');
-  for (const quality of ['one-to-one service', 'Well connected', 'Personal introductions', 'Client care', 'Complete discretion']) {
+  for (const quality of ['A personal service', 'Well connected', 'Personal introductions', 'Client care', 'Complete discretion']) {
     await expect(page.locator('.card h3', {hasText: new RegExp(quality, 'i')})).toHaveCount(1);
   }
-  await expect(page.locator('#tenants')).toContainText('coordinates an introduction');
+  await expect(page.locator('#tenants')).toContainText('coordinate an introduction');
   expect(await page.locator('.whos .who').evaluateAll(els => els.map(el => el.getAttribute('href'))))
     .toEqual(['buy.html', 'rent.html', 'sell.html', 'rent.html', 'invest.html', 'students.html']);
   // Figures and client comments appear only once real ones are supplied.
   await expect(page.locator('.stats')).toHaveCount(0);
   const ld = await page.locator('script[type="application/ld+json"]').textContent();
-  const profile = JSON.parse(ld).find(x => x['@type'] === 'ProfilePage');
-  expect(profile.mainEntity.name).toBe('Alaa Qadir');
-  expect(profile.mainEntity.jobTitle).toBe('Senior Property Consultant');
+  const graph = JSON.parse(ld);
+  const about = graph.find(x => x['@type'] === 'AboutPage');
+  expect(about.mainEntity['@id']).toBe('https://crownsmere.com/#business');
+  expect(graph.some(x => x['@type'] === 'Person' || x.employee)).toBe(false);
 });
 
 test('services: a tile for each service, and each service has its own page', async ({page}) => {
@@ -370,7 +371,7 @@ test('without JavaScript the navigation and forms still work', async ({browser})
   await expect(page.locator('.tile[href="rent.html"]')).toBeVisible();
   await page.goto('http://127.0.0.1:8765/contact.html');
   const form = page.locator('form.letter-form');
-  await expect(form).toHaveAttribute('action', 'mailto:alaa.qadir@crownsmere.com');
+  await expect(form).toHaveAttribute('action', 'mailto:hello@crownsmere.com');
   await expect(form.locator('.step')).toHaveCount(3);
   await expect(form.locator('button[type="submit"]')).toBeVisible();
   await ctx.close();
@@ -437,7 +438,7 @@ test('wording stays accurate: drafts are not called sent, consent and privacy te
 });
 
 
-test('properties: no unapproved inventory is exposed, and Alaa stays the contact', async ({page}) => {
+test('properties: no unapproved inventory is exposed, and Crownsmere stays the contact', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/properties.html');
   await expect(page.locator('h1')).toContainText('London homes');
@@ -451,4 +452,18 @@ test('properties: no unapproved inventory is exposed, and Alaa stays the contact
   await expect(page.locator('a[href="contact.html"]').first()).toHaveCount(1);
   await expect(page.locator('script[src="assets/property.js"]')).toHaveCount(1);
   expect(await page.locator('main').innerText()).not.toContain('Example listing');
+});
+
+test('no page or script names a former consultant, and every enquiry address is hello@', async ({request}) => {
+  // Alaa Qadir left Crownsmere in late 2026; the site speaks as Crownsmere Estate.
+  const files = ['/', '/properties.html', '/services.html', '/buy.html', '/sell.html', '/rent.html', '/invest.html',
+    '/advisory.html', '/about.html', '/students.html', '/students-ar.html', '/contact.html', '/privacy.html', '/404.html',
+    '/assets/main.js', '/assets/student.js', '/assets/property.js'];
+  for (const f of files) {
+    const text = await (await request.get(f)).text();
+    expect(text, f).not.toMatch(/alaa/i);
+    expect(text, f).not.toMatch(/(^|[^؀-ۿ])علا([^؀-ۿ]|$)/);
+    const addresses = [...new Set(text.match(/[\w.+-]+@crownsmere\.com/g) || [])];
+    expect(addresses.filter(a => a !== 'hello@crownsmere.com'), f).toEqual([]);
+  }
 });

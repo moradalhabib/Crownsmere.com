@@ -11,7 +11,7 @@ return [
     'model' => 'claude-opus-5-5',
 
     // Where genuine mail goes, and who it appears to come from.
-    // Alaa's private inbox. Fill this in on the server only: never commit the real address,
+    // The private inbox of whoever handles enquiries. Fill this in on the server only: never commit the real address,
     // because this repository is public.
     'forward_to' => 'PRIVATE-ADDRESS@crownsmere.com',
     'forward_from' => 'hello@crownsmere.com',
@@ -29,7 +29,7 @@ return [
         // 'spammy-seo-agency.com',
     ],
 
-    // Email Alaa a short daily list of what was held back (needs the cron job in README).
+    // Email that inbox a short daily list of what was held back (needs the cron job in README).
     'daily_digest' => true,
 
     // Usually correct on cPanel. Run `which sendmail` in the cPanel Terminal if unsure.

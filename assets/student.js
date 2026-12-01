@@ -22,8 +22,7 @@ document.querySelectorAll(".student-form").forEach(function(form){
  var copyText=fallback&&fallback.querySelector("[data-copy-text]");
  var isArabic=form.getAttribute("data-form-lang")==="ar";
  var fallbackBody="";
- var fallbackEmail="alaa.qadir@crownsmere.com";
- var archiveEmail="hello@crownsmere.com";
+ var fallbackEmail="hello@crownsmere.com";
  function enquirySummary(data){
   var choices={
    service:{
@@ -107,8 +106,8 @@ document.querySelectorAll(".student-form").forEach(function(form){
    value("additional_notes")?section("ADDITIONAL NOTES",[value("additional_notes")]):""
   ];
   var introduction=isArabic
-   ?"مرحباً أستاذة علا،\n\nأنا طالب دولي وأرغب في مساعدتكم في إيجار عقار في لندن أو معرفة خيارات الضامن المناسبة. فيما يلي تفاصيل طلبي:"
-   :"Dear Alaa,\n\nI am an international student seeking assistance with renting a home in London and/or understanding UK guarantor options. Please find my requirements below.";
+   ?"مرحباً،\n\nأنا طالب دولي وأرغب في مساعدتكم في إيجار عقار في لندن أو معرفة خيارات الضامن المناسبة. فيما يلي تفاصيل طلبي:"
+   :"Dear Crownsmere Estate,\n\nI am an international student seeking assistance with renting a home in London and/or understanding UK guarantor options. Please find my requirements below.";
   var end=isArabic
    ?"أرجو التواصل معي لمناقشة الخيارات المتاحة.\n\nمع خالص التحية،\n"+name
    :"I would appreciate your guidance and look forward to hearing from you.\n\nKind regards,\n"+name;
@@ -117,12 +116,12 @@ document.querySelectorAll(".student-form").forEach(function(form){
    :"Prepared using the student enquiry form at crownsmere.com/students.html";
   return introduction+"\n\n"+sections.filter(Boolean).join("\n\n")+"\n\n"+end+"\n\n"+origin;
  }
- function webmailLinks(to,cc,subject,body){
+ function webmailLinks(to,subject,body){
   // Desktop visitors often have no mail app set up, so offer the two big webmail services too.
   var q=function(o){return Object.keys(o).map(function(k){return k+"="+encodeURIComponent(o[k]);}).join("&");};
   var gmail=fallback.querySelector('[data-webmail="gmail"]'),outlook=fallback.querySelector('[data-webmail="outlook"]');
-  if(gmail)gmail.href="https://mail.google.com/mail/?"+q({view:"cm",fs:"1",to:to,cc:cc,su:subject,body:body});
-  if(outlook)outlook.href="https://outlook.live.com/mail/0/deeplink/compose?"+q({to:to,cc:cc,subject:subject,body:body});
+  if(gmail)gmail.href="https://mail.google.com/mail/?"+q({view:"cm",fs:"1",to:to,su:subject,body:body});
+  if(outlook)outlook.href="https://outlook.live.com/mail/0/deeplink/compose?"+q({to:to,subject:subject,body:body});
  }
  function showFallback(data){
   if(!fallback)return "";
@@ -132,12 +131,11 @@ document.querySelectorAll(".student-form").forEach(function(form){
    ?"Crownsmere Estate | طلب سكن للطلاب الدوليين | "+who
    :"Crownsmere Estate | International Student Rental Enquiry | "+who;
   var mailto="mailto:"+fallbackEmail
-   +"?cc="+encodeURIComponent(archiveEmail)
-   +"&subject="+encodeURIComponent(subject)
+   +"?subject="+encodeURIComponent(subject)
    +"&body="+encodeURIComponent(fallbackBody);
   if(emailLink)emailLink.setAttribute("href",mailto);
-  webmailLinks(fallbackEmail,archiveEmail,subject,fallbackBody);
-  if(copyText)copyText.value="To: "+fallbackEmail+"\nCc: "+archiveEmail+"\nSubject: "+subject+"\n\n"+fallbackBody;
+  webmailLinks(fallbackEmail,subject,fallbackBody);
+  if(copyText)copyText.value="To: "+fallbackEmail+"\nSubject: "+subject+"\n\n"+fallbackBody;
   if(copyFeedback)copyFeedback.textContent="";
   if(copyLabel)copyLabel.hidden=true;
   fallback.hidden=false;
@@ -148,8 +146,8 @@ document.querySelectorAll(".student-form").forEach(function(form){
    var text=copyText?copyText.value:fallbackBody;
    if(!text)return;
    function copied(){if(copyFeedback)copyFeedback.textContent=isArabic
-    ?"تم نسخ الطلب. الصقه في رسالة بريد إلى علا واضغط إرسال."
-    :"Enquiry copied. Paste it into an email to Alaa and press Send.";}
+    ?"تم نسخ الطلب. الصقه في رسالة بريد إلى hello@crownsmere.com واضغط إرسال."
+    :"Enquiry copied. Paste it into an email to hello@crownsmere.com and press Send.";}
    function manual(){
     if(copyLabel)copyLabel.hidden=false;
     if(copyText){copyText.focus();copyText.select();}

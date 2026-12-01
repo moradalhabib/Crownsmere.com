@@ -3,8 +3,7 @@ _Last updated 4 November 2026. Development branch only; not released._
 
 ## Purpose
 Crownsmere is an owner-authorised, commission-based introduction service. The public website
-displays a curated portfolio of sale and rental homes. **Every enquiry goes to Alaa Qadir at
-alaa.qadir@crownsmere.com, copying hello@crownsmere.com.** Alaa qualifies the enquiry,
+displays a curated portfolio of sale and rental homes. **Every enquiry goes to hello@crownsmere.com.** Crownsmere qualifies the enquiry,
 obtains the client's agreement to share their information, and allocates the client to the
 appropriate partner agent. The partner handles viewings, negotiations and the legal
 completion/lettings process as agreed.
@@ -17,7 +16,7 @@ is deliberately not merged into the live site.
 ## What was added
 - `properties.html`: filterable public catalogue for For Sale, To Rent, area and bedrooms.
 - `property-<slug>.html`: generated single-property page with pictures, public facts, price,
-  disclosure, and a named-property enquiry to Alaa.
+  disclosure, and a named-property enquiry to Crownsmere.
 - `assets/property.css`, `assets/property.js`: responsive layouts, filtering and email drafting.
   Existing CSS, CSP, no-cookie policy and mail-client-first contact workflow preserved.
 - `tools/property_pages.py`: one source of truth for safe static listing generation.
@@ -75,9 +74,9 @@ python3 tools/build.py
 - Visitor contact data is prepared locally in a mail app; no website database receives leads.
 - A checkbox confirms Crownsmere may contact the visitor about the property.
 - The email explicitly does **not** grant permission for onward transfer to partner agents.
-  Alaa obtains separate agreement before allocating the lead.
+  Crownsmere obtains separate agreement before allocating the lead.
 - A user can reopen the drafted email or copy the text if mailto doesn't launch.
-- Alaa's downstream assignment, commission tracking and agency agreements are currently
+- Downstream assignment, commission tracking and agency agreements are currently
   manual. A protected CRM/admin portal is a later phase, not a part of this static site.
 
 ## Mobbin design reference library (research, not copied assets)
@@ -92,7 +91,7 @@ Never copy competitor branding, text, photographs, code or entire page compositi
 | Property detail | [Zillow detail screen](https://mobbin.com/screens/d5f8bb0a-fa13-4584-8ab1-b690aea56262) | Photo gallery, legible facts, persistent enquiry destination |
 | Home hero/editorial direction | [KOBU section](https://mobbin.com/sites/sections/d07ad815-77af-4cab-a6ff-c35761c7b2a6) | Restrained hospitality-inspired typography and white space |
 | Curated property discovery | [KOBU featured section](https://mobbin.com/sites/sections/4226456d-e845-483a-ad1b-305a93fe7d36) | Sophisticated collection presentation rather than crowded grid |
-| About Alaa | [Complex Law team section](https://mobbin.com/sites/sections/b9d2ed7b-7d15-44a1-9e43-d9b19245bfea) | Personal trust, clearly named consultant and transparent service |
+| About | [Complex Law team section](https://mobbin.com/sites/sections/b9d2ed7b-7d15-44a1-9e43-d9b19245bfea) | Personal trust and a transparent service |
 | Contact | [Framer contact section](https://mobbin.com/sites/sections/914df681-c24d-4800-bd11-9c144d0175fb) | Simplified mobile-first contact hierarchy |
 | Services | [YLLW section](https://mobbin.com/sites/sections/c838e6c7-2e50-40c5-8b29-f61445fd5bc0) | Scannable service-entry cards |
 | Footer | [Fiasco section](https://mobbin.com/sites/sections/af0c1930-9ed3-4ed4-9af0-dfbc96b3a625) | Consistent navigation and brand sign-off |
@@ -108,7 +107,7 @@ third-party embeds, tracking, false scarcity badges, decorative 3D or invented s
 2. Keep private property details in secure records until written owner authority,
    image licences, accurate approved particulars, EPC and other material information are verified.
 3. Review any applicable disclosure of agency status, material facts and referral fees.
-4. Test the mailto handoff to Alaa and the copy recipient from a real browser and device.
+4. Test the mailto handoff to hello@crownsmere.com from a real browser and device.
 5. Get approval to share buyer/tenant details with the allocated agent *per introduction*.
 6. Review accessibility, runtime errors, mobile and desktop layouts, generated page/sitemap
    correctness, links, CSP and the no-publication gate.

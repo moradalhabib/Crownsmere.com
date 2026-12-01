@@ -14,13 +14,12 @@ from html import escape as html_escape
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://crownsmere.com"
 BRAND = "Crownsmere Estate"
-# No telephone number is published: Alaa shares it personally once a brief is received.
+# No telephone number is published: it is shared personally once a brief is received.
+# Every enquiry form prepares an email to EMAIL; the visitor sends it from their own mail app.
 EMAIL = "hello@crownsmere.com"
-# Enquiry forms prepare an email to Alaa, copied to EMAIL. The visitor sends it from their own mail app.
-ALAA = "alaa.qadir@crownsmere.com"
-UPDATED = "23 October 2026"          # the privacy notice's "Last updated" date
-UPDATED_ISO = "2026-10-23"
-SITE_UPDATED_ISO = "2026-11-04"     # when the pages last changed: the sitemap and the pages' structured data
+UPDATED = "1 December 2026"          # the privacy notice's "Last updated" date
+UPDATED_ISO = "2026-12-01"
+SITE_UPDATED_ISO = "2026-12-01"     # when the pages last changed: the sitemap and the pages' structured data
 
 # ---------------------------------------------------------------- search engines
 # Ownership checks for Google Search Console and Bing Webmaster Tools: paste the content value of the
@@ -37,7 +36,7 @@ INDEXNOW_KEY = "b75e961dc2682efd3fe5ff7efb9468f3"
 # writing (Companies House, the redress scheme, HMRC); anything left as None or empty is not shown.
 BUSINESS = {
     "trading_name": BRAND,
-    "principal": "Alaa Qadir, Senior Property Consultant",
+    "principal": None,                  # a named principal ("Name, Job title"), once there is one
     "contact": EMAIL,
     "legal_name": None,                 # e.g. "Crownsmere Estate Ltd", or the sole trader's name
     "company_number": None,             # Companies House number, for a limited company
@@ -55,9 +54,6 @@ BUSINESS = {
 FEES = []
 # Real client comments only, with their permission: (quote, attribution such as "Buyer, Kensington").
 TESTIMONIALS = []
-# Alaa's profile (about.html). PORTRAIT is the file name of a professional photograph in assets/img
-# (e.g. "alaa-qadir" for alaa-qadir.jpg, with .webp/.avif versions), shown instead of the townhouse door.
-PORTRAIT = None
 # Verified figures only, e.g. ("12 years", "in prime London property"). Shown as a track record when filled in.
 TRACK_RECORD = []
 
@@ -115,7 +111,7 @@ def link(page):
     never as index.html."""
     return "./" if page == "index.html" else page
 
-NAV = [("index.html", "Home"), ("properties.html", "Properties"), ("services.html", "Services"), ("about.html", "About Alaa"), ("students.html", "Students"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("properties.html", "Properties"), ("services.html", "Services"), ("about.html", "About"), ("students.html", "Students"), ("contact.html", "Contact")]
 # The tab bar along the bottom of phones and tablets: (page, icon, label, Arabic label).
 TABS = [("index.html", "house", "Home", "الرئيسية"), ("properties.html", "key", "Properties", "العقارات"),
         ("services.html", "grid", "Services", "الخدمات"), ("students.html", "cap", "Students", "الطلاب"),
@@ -124,7 +120,7 @@ TABS = [("index.html", "house", "Home", "الرئيسية"), ("properties.html",
 ORG = {
     "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": f"{SITE}/#business",
     "name": BRAND,
-    "description": "A private, by-request property search and consultancy service in prime London: clients share a brief and Alaa Qadir finds the right property, on and off the market.",
+    "description": "A private, by-request property search and consultancy service in prime London: clients share a brief and Crownsmere finds the right property, on and off the market.",
     "url": f"{SITE}/", "email": EMAIL,
     "alternateName": "Crownsmere",
     "image": f"{SITE}/assets/img/townhouse.jpg",
@@ -133,7 +129,6 @@ ORG = {
                    ["Mayfair", "Belgravia", "Knightsbridge", "Chelsea", "Kensington", "Holland Park",
                     "Notting Hill", "Marylebone", "St John’s Wood", "Hampstead"]],
     "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"},
-    "employee": {"@type": "Person", "@id": f"{SITE}/about.html#alaa", "name": "Alaa Qadir", "jobTitle": "Senior Property Consultant", "worksFor": {"@id": f"{SITE}/#business"}},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL,
                      "availableLanguage": ["English", "Arabic"]},
     "knowsLanguage": ["en-GB", "ar"],
@@ -145,7 +140,7 @@ ORG = {
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "name": BRAND,
            "alternateName": ["Crownsmere"], "url": f"{SITE}/", "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#business"}}
 
-CRUMBS = {"services.html": "Services", "about.html": "About Alaa Qadir", "students.html": "Students", "students-ar.html": "الطلاب",
+CRUMBS = {"services.html": "Services", "about.html": "About Crownsmere", "students.html": "Students", "students-ar.html": "الطلاب",
           "contact.html": "Contact", "privacy.html": "Privacy notice"}
 
 # Pages in more than one language: each lists every version (hreflang), itself included.
@@ -268,7 +263,7 @@ def header(current, lang="en"):
       <span class="wm"><b>CROWNSMERE</b><small>Estate</small></span>
     </a>
     <nav class="hd-nav" aria-label="Main">{links}</nav>
-    {btn("contact.html", "Speak to Alaa", "primary", arrow=False, extra=' data-cta')}
+    {btn("contact.html", "Speak to us", "primary", arrow=False, extra=' data-cta')}
   </div>
 </header>'''
 
@@ -315,7 +310,7 @@ def footer(current, lang="en"):
     """Every page links to every other from here: the five services, the rest of the site and the
     Arabic student page, so each page is one step from anywhere (for visitors and search engines)."""
     services = "".join(f'<li><a href="{sv["page"]}">{sv["name"]}</a></li>' for sv in SERVICES)
-    more = ('<li><a href="properties.html">Properties</a></li><li><a href="about.html">About Alaa</a></li><li><a href="students.html">Students</a></li>'
+    more = ('<li><a href="properties.html">Properties</a></li><li><a href="about.html">About</a></li><li><a href="students.html">Students</a></li>'
             '<li><a href="students-ar.html" lang="ar" dir="rtl" hreflang="ar">مساعدة الطلاب بالعربية</a></li>'
             '<li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li>')
     en = ' lang="en-GB"' if lang == "ar" else ""
@@ -353,25 +348,25 @@ TENANT_HELP = [
     "Discussion of rental terms and a personal introduction to the relevant agent",
     "Clear guidance on deposits, rent in advance and what to expect before you commit",
 ]
-TENANT_INTRO = "When you ask Alaa to find you a home to rent, she listens to your brief, sources suitable opportunities and coordinates an introduction to the appropriate owner or letting agent. The appointed professional handles the tenancy process."
+TENANT_INTRO = "When you ask Crownsmere to find you a home to rent, we listen to your brief, source suitable opportunities and coordinate an introduction to the appropriate owner or letting agent. The appointed professional handles the tenancy process."
 
 # One page per service. "anchor" is the service's old section on services.html (services.html#let still
 # lands on Rent). "tile" is the short line on the home and services tiles; "groups" are the page's lists.
 SERVICES = [
     dict(page="buy.html", anchor="buy", name="Buy", icon="house",
          h1="Buy a home, <em>personally found.</em>", tile="A personal search, on and off the market.",
-         lede="Tell me what you are looking for, and I will find it: on the market, off the market, or not yet on anyone&rsquo;s radar.",
-         groups=[("What I do for you", "When you are buying, I take time to understand your requirements, source relevant properties and introduce you to the appointed agent, who handles viewings, offers and sale progression.",
+         lede="Tell us what you are looking for, and we will find it: on the market, off the market, or not yet on anyone&rsquo;s radar.",
+         groups=[("What we do for you", "When you are buying, we take time to understand your requirements, source relevant properties and introduce you to the appointed agent, who handles viewings, offers and sale progression.",
                   ["A private briefing on your requirements", "A personal search, on and off the market",
                    "A curated shortlist, checked before you see it", "Introductions to appointed agents for viewings and sale progression"])],
-         steps=True, cta="Tell me what <em>you are looking for.</em>",
+         steps=True, cta="Tell us what <em>you are looking for.</em>",
          faq=["offmarket", "areas", "overseas", "fees"],
          kind="Property search for buyers", title="Buy a Home in Prime London",
          desc="A personal search for London homes, on and off the market, with introductions to the agents responsible for viewing and the sale process."),
     dict(page="sell.html", anchor="sell", name="Sell", icon="tag",
          h1="Sell, <em>quietly and privately.</em>", tile="A quiet, private sale.",
          lede="A quiet, private sale. Your property is introduced only to qualified buyers, without the noise of a public listing.",
-         groups=[("What I do for you", "",
+         groups=[("What we do for you", "",
                   ["A confidential conversation about your plans", "Introductions to specialist valuation and pricing support",
                    "Discreet buyer introductions to the appointed selling agent, with viewings by appointment", "No public listing unless you wish it"])],
          steps=False, cta="Thinking of <em>a private sale?</em>",
@@ -385,14 +380,14 @@ SERVICES = [
                  ("If you are letting your property", "",
                   ["The right tenant for your property, found discreetly", "Viewings arranged through the appointed letting agent",
                    "Clear communications and introductions throughout"])],
-         steps=True, cta="Tell me what <em>you need.</em>",
+         steps=True, cta="Tell us what <em>you need.</em>",
          faq=["landlords", "areas", "fees"],
          kind="Lettings", title="Rent or Let in Prime London",
-         desc="Find a London rental or suitable tenant with a personal search by Alaa Qadir, who introduces qualified clients to the appointed letting agent."),
+         desc="Find a London rental or the right tenant through a personal Crownsmere search, with introductions to the appointed letting agent."),
     dict(page="invest.html", anchor="invest", name="Invest", icon="trend",
          h1="Invest, <em>to your brief.</em>", tile="Opportunities sourced to your brief.",
          lede="Investment opportunities sourced to your criteria, including those that never reach the open market.",
-         groups=[("What I do for you", "",
+         groups=[("What we do for you", "",
                   ["Opportunities sourced to your brief, including off-market", "Neighbourhood-level analysis of yield and growth",
                    "Review of existing holdings", "A long-term strategy around your goals"])],
          steps=False, cta="Share your <em>investment brief.</em>",
@@ -402,7 +397,7 @@ SERVICES = [
     dict(page="advisory.html", anchor="advisory", name="Advisory", icon="speech",
          h1="Advice, <em>in confidence.</em>", tile="Honest, experienced advice.",
          lede="Honest, experienced advice whenever you need a trusted perspective.",
-         groups=[("What I do for you", "",
+         groups=[("What we do for you", "",
                   ["Candid second opinions", "Guidance on timing, pricing and positioning",
                    "Advice on offers and options", "Support for complex or sensitive situations, in complete confidence"])],
          steps=False, cta="A second opinion, <em>in confidence.</em>",
@@ -416,8 +411,8 @@ CRUMBS.update({s["page"]: s["name"] for s in SERVICES})
 
 STEPS = [
     ("Share your brief", "A private conversation about what you are looking for, why, and when. No detail is too small."),
-    ("See a curated shortlist", "I search personally, on and off the market, and check every property before you see it."),
-    ("Meet your appointed agent", "With your agreement, Alaa coordinates an introduction; the appointed agent manages viewings, offers and transaction progression."),
+    ("See a curated shortlist", "We search personally, on and off the market, and check every property before you see it."),
+    ("Meet your appointed agent", "With your agreement, we coordinate an introduction; the appointed agent manages viewings, offers and transaction progression."),
 ]
 
 AREAS = ["Mayfair", "Belgravia", "Knightsbridge", "Chelsea", "Kensington", "Holland Park",
@@ -425,9 +420,9 @@ AREAS = ["Mayfair", "Belgravia", "Knightsbridge", "Chelsea", "Kensington", "Holl
 
 FAQ = {
     "how": ("How does it work?",
-            "You share your brief, by email or through the form on this site. We then have a private conversation about what you are looking for and why. From there, I search personally and bring you a shortlist of properties that genuinely fit."),
+            "You share your brief, by email or through the form on this site. We then have a private conversation about what you are looking for and why. From there, we search personally and bring you a shortlist of properties that genuinely fit."),
     "listings": ("Can I browse properties on the website?",
-                 "Yes. Visit our <a href=\"properties.html\">Properties collection</a> for homes currently available to view. Other opportunities are offered privately, so please share your brief with Alaa."),
+                 "Yes. Visit our <a href=\"properties.html\">Properties collection</a> for homes currently available to view. Other opportunities are offered privately, so please share your brief with us."),
     "agent": ("Are you a buying agent?",
               "Crownsmere sources property opportunities and arranges introductions. For partner listings, the appointed estate agent handles viewings, negotiation and completion. Crownsmere may receive a disclosed commission for an introduction."),
     "areas": ("Which areas do you cover?",
@@ -440,11 +435,11 @@ FAQ = {
              "Every brief is different, so terms are discussed openly at the outset and agreed in writing before any work begins."),
     # Asked on the service pages; each answer restates what the service pages already say.
     "offmarket": ("Do you only search homes on the open market?",
-                  "No. The search covers homes on the market, off the market and not yet on anyone&rsquo;s radar. Many of the homes I find are never publicly advertised."),
+                  "No. The search covers homes on the market, off the market and not yet on anyone&rsquo;s radar. Many of the homes we find are never publicly advertised."),
     "public": ("Will my property be advertised publicly?",
                "Not unless you wish it. Your property is introduced only to qualified buyers, with viewings by appointment, so the sale stays quiet and private."),
     "landlords": ("Do you help landlords as well as tenants?",
-                  "Yes. Alaa can introduce suitable tenants to the appointed letting agent, who handles viewings, negotiations and tenancy progression."),
+                  "Yes. We can introduce suitable tenants to the appointed letting agent, who handles viewings, negotiations and tenancy progression."),
     "invest_offmarket": ("Can you find off-market investments?",
                          "Yes. Opportunities are sourced to your brief, including those that never reach the open market, with neighbourhood-level analysis of yield and growth."),
     "second_opinion": ("Can I ask for a second opinion only?",
@@ -526,9 +521,6 @@ def faq(keys):
         for k in keys)
     return f'<div class="faq" data-reveal>{rows}</div>'
 
-def signature(role="Senior Property Consultant"):
-    return f'<p class="sig"><b>Alaa Qadir</b><span>{role}</span></p>'
-
 def testimonials():
     """Client comments, shown only once real ones have been added to TESTIMONIALS."""
     if not TESTIMONIALS:
@@ -555,7 +547,7 @@ def fees():
   </div>
 </section>'''
 
-def cta(heading="Tell me what <em>you are looking for.</em>"):
+def cta(heading="Tell us what <em>you are looking for.</em>"):
     return f'''
 <section class="sec cta" aria-labelledby="cta-title">
   <div class="wrap" data-reveal>
@@ -575,7 +567,7 @@ HOME_TILES = [("properties.html", "key", "Properties", "Explore our homes for sa
               ("rent.html", "key", "Rent", "Find a place that feels like home.", ""),
               ("sell.html", "tag", "Sell", "Discreet private sales.", ""),
               ("students.html", "cap", "Students", "Rental help, even without a UK guarantor.", ""),
-              ("about.html", "person", "Meet Alaa", "Your consultant, one to one.", "")]
+              ("about.html", "person", "About us", "A private London property consultancy.", "")]
 
 index_body = f'''
 <section class="hero" aria-labelledby="hero-title">
@@ -587,10 +579,10 @@ index_body = f'''
     </div>
     <p class="eyebrow">Prime London · A private property consultancy</p>
     <h1 id="hero-title">London property, <em>with distinction.</em></h1>
-    <p class="hero-sub">Considered property introductions rooted in London, character and personal service. Speak to Alaa Qadir first; the appointed agent guides the transaction.</p>
+    <p class="hero-sub">Considered property introductions rooted in London, character and personal service. Speak to Crownsmere first; the appointed agent guides the transaction.</p>
     <div class="hero-actions">
       {btn("properties.html", "Explore the collection", "light")}
-      {btn("contact.html", "Speak to Alaa", "ghost")}
+      {btn("contact.html", "Speak to us", "ghost")}
     </div>
     <p class="crownsmere-hero-caption">Considered addresses <span aria-hidden="true">·</span> Personal introductions <span aria-hidden="true">·</span> Prime London</p>
   </div>
@@ -623,10 +615,10 @@ index_body = f'''
     <div class="home-editorial-content">
       <p class="eyebrow">The Crownsmere approach</p>
       <h2 id="home-personal-title">Discreet by nature. <em>Personal by design.</em></h2>
-      <p class="lede">Crownsmere places personal attention before volume. Alaa listens, sources relevant opportunities and, with your agreement, introduces you to the estate agent responsible for the next steps.</p>
-      <a class="more" href="about.html">Meet Alaa Qadir {ARROW}</a>
-      <p class="home-editorial-mark">Alaa Qadir</p>
-      <p class="home-editorial-copy">Senior Property Consultant · Crownsmere Estate</p>
+      <p class="lede">Crownsmere places personal attention before volume. We listen, source relevant opportunities and, with your agreement, introduce you to the estate agent responsible for the next steps.</p>
+      <a class="more" href="about.html">About Crownsmere {ARROW}</a>
+      <p class="home-editorial-mark">Crownsmere</p>
+      <p class="home-editorial-copy">Private property consultancy · London</p>
     </div>
   </div>
 </section>
@@ -645,14 +637,14 @@ index_body = f'''
 {testimonials()}
 {cta("Every great address begins <em>with a conversation.</em>")}'''
 page("index.html", f"{BRAND} | Buy, Sell & Rent London Property",
-     "Personal property search, private sales, lettings and student rental help in prime London. Work directly with property consultant Alaa Qadir.",
+     "Personal property search, private sales, lettings and student rental help in prime London, from Crownsmere Estate, a private property consultancy.",
      index_body)
 
 # ---------------------------------------------------------------- services: an overview, then one page per service
 SERVICE_TILES = [(sv["page"], sv["icon"], sv["name"], sv["tile"], sv["anchor"]) for sv in SERVICES]
 
 services_body = f'''
-{page_hero("Services", "By request. <em>Personally found.</em>", "A clearer way to buy, sell, rent or invest in London. Choose the service you need, and Alaa will guide you personally.")}
+{page_hero("Services", "By request. <em>Personally found.</em>", "A clearer way to buy, sell, rent or invest in London. Choose the service you need, and we will guide you personally.")}
 
 <section class="sec sec-tight">
   <div class="wrap">
@@ -663,7 +655,7 @@ services_body = f'''
 
 <section class="sec" id="areas" aria-labelledby="areas-title">
   <div class="wrap sec-split">
-    {sec_head("Where I search", "Prime London, <em>street by street.</em>", "Not sure which neighbourhood suits you? Helping you choose is part of the search.", "areas-title")}
+    {sec_head("Where we search", "Prime London, <em>street by street.</em>", "Not sure which neighbourhood suits you? Helping you choose is part of the search.", "areas-title")}
     <ul class="tags" data-reveal>{"".join(f"<li>{a}</li>" for a in AREAS)}<li class="tags-more">and further afield</li></ul>
   </div>
 </section>
@@ -676,7 +668,7 @@ page("services.html", f"Property Search, Private Sales & Lettings | {BRAND}",
      services_body, page_type="CollectionPage")
 
 def service_page(i, sv):
-    """A service's own page: what Alaa does, how it works where it applies, then the next service and contact."""
+    """A service's own page: what Crownsmere does, how it works where it applies, then the next service and contact."""
     nxt = SERVICES[(i + 1) % len(SERVICES)]
     groups = ""
     for heading, intro, points in sv["groups"]:
@@ -711,11 +703,11 @@ def service_page(i, sv):
 for i, sv in enumerate(SERVICES):
     service_page(i, sv)
 
-# ---------------------------------------------------------------- about: Alaa Qadir's profile
+# ---------------------------------------------------------------- about: Crownsmere Estate, the firm
 QUALITIES = [
-    ("person", "A full one-to-one service", "You deal with Alaa directly, from the first conversation to the keys. No call centre, no hand-offs."),
+    ("person", "A personal service", "One consistent point of contact, from the first conversation to an agreed introduction. No call centre, no hand-offs."),
     ("people", "Well connected", "A discreet network of owners, agents and advisers opens doors to homes that never appear online."),
-    ("scales", "Personal introductions, clearly handled", "Alaa qualifies every enquiry and arranges the introduction to the appointed property professional, with your agreement."),
+    ("scales", "Personal introductions, clearly handled", "We qualify every enquiry and arrange the introduction to the appointed property professional, with your agreement."),
     ("heart", "Client care", "Clear communication from the first enquiry through to an agreed agent introduction."),
     ("pin", "Prime London insight", "Street-by-street knowledge of Prime and Super Prime London, built over long-standing relationships."),
     ("shield", "Complete discretion", "Your plans and your details stay private, shared only with your agreement."),
@@ -732,8 +724,7 @@ AUDIENCES = [
 qualities = "".join(f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in QUALITIES)
 tenant_help = "".join(f"<li>{ic('check')}<span>{t}</span></li>" for t in TENANT_HELP)
 audiences = "".join(f'<a class="who" href="{h}"><b>{t}</b><span>{d}</span>{ic("chevron", "ic who-go")}</a>' for h, t, d in AUDIENCES)
-portrait = (pic(PORTRAIT, "Alaa Qadir, Senior Property Consultant at Crownsmere Estate", 800, 1000, lazy=False) if PORTRAIT
-            else pic("door", "A black-lacquered London front door with brass fittings beside white columns", 433, 610, lazy=False))
+door = pic("door", "A black-lacquered London front door with brass fittings beside white columns", 433, 610, lazy=False)
 
 def track_record():
     """Verified figures, shown only once they have been added to TRACK_RECORD."""
@@ -752,16 +743,16 @@ about_body = f'''
 <section class="profile-hero">
   <div class="wrap profile">
     <div class="profile-copy">
-      <p class="eyebrow">Senior Property Consultant &middot; {BRAND}</p>
-      <h1>Alaa <em>Qadir.</em></h1>
-      <p class="lede">A one-to-one property consultant in prime London. Alaa sources properties, speaks personally with prospective buyers and tenants, and coordinates introductions to appointed sales and letting agents.</p>
-      <ul class="tags tags-sm"><li>One-to-one service</li><li>Prime London</li><li>Buyers, tenants and owners</li><li>Enquiries in English and Arabic</li></ul>
+      <p class="eyebrow">About {BRAND}</p>
+      <h1>A private London <em>property consultancy.</em></h1>
+      <p class="lede">{BRAND} sources properties in prime London, speaks personally with prospective buyers and tenants, and coordinates introductions to appointed sales and letting agents.</p>
+      <ul class="tags tags-sm"><li>Personal service</li><li>Prime London</li><li>Buyers, tenants and owners</li><li>Enquiries in English and Arabic</li></ul>
       <div class="btn-row">
         {btn("contact.html", "Share your brief")}
-        {btn(f"mailto:{EMAIL}", "Email Alaa", "ghost", arrow=False)}
+        {btn(f"mailto:{EMAIL}", f"Email {EMAIL}", "ghost", arrow=False)}
       </div>
     </div>
-    <figure class="profile-media">{portrait}</figure>
+    <figure class="profile-media">{door}</figure>
   </div>
 </section>
 
@@ -769,16 +760,15 @@ about_body = f'''
   <div class="wrap story-text" data-reveal>
     <p class="eyebrow">Why Crownsmere</p>
     <h2 id="story-title">Not a typical <em>estate agency.</em></h2>
-    <p class="lead">You start with me and I stay your point of contact. I listen carefully to your brief, source relevant opportunities and coordinate introductions to appointed estate and letting agents, with your agreement.</p>
-    <p>Property is about people, not just buildings. I take on a small number of clients so that each one receives my full attention, honest advice and a search shaped entirely around them.</p>
-    <p>You will never be passed between departments or shown a property simply because it needs selling. From the first conversation to an agreed introduction, I remain personally involved; the appointed agent manages the transaction.</p>
-    {signature(f"Senior Property Consultant &middot; {BRAND}")}
+    <p class="lead">You start with us, and we stay your point of contact. We listen carefully to your brief, source relevant opportunities and coordinate introductions to appointed estate and letting agents, with your agreement.</p>
+    <p>Property is about people, not just buildings. We take on a small number of clients so that each one receives our full attention, honest advice and a search shaped entirely around them.</p>
+    <p>You will never be passed between departments or shown a property simply because it needs selling. From the first conversation to an agreed introduction, we remain personally involved; the appointed agent manages the transaction.</p>
   </div>
 </section>
 
 <section class="sec sec-alt" aria-labelledby="working-title">
   <div class="wrap">
-    {sec_head("Working with Alaa", "Personal, connected, <em>on your side.</em>", hid="working-title")}
+    {sec_head("Working with Crownsmere", "Personal, connected, <em>on your side.</em>", hid="working-title")}
     <div class="cards cards-3">{qualities}</div>
   </div>
 </section>
@@ -800,23 +790,17 @@ about_body = f'''
 
 <section class="sec sec-alt" aria-labelledby="who-title">
   <div class="wrap">
-    {sec_head("Who Alaa works with", "One consultant, <em>every side of the move.</em>", hid="who-title")}
+    {sec_head("Who we work with", "One point of contact, <em>every side of the move.</em>", hid="who-title")}
     <div class="whos" data-reveal>{audiences}</div>
   </div>
 </section>
 {track_record()}
 {testimonials()}
-{cta("Work with <em>Alaa.</em>")}'''
+{cta("Work with <em>Crownsmere.</em>")}'''
 
-PERSON = {"@type": "Person", "@id": f"{SITE}/about.html#alaa", "name": "Alaa Qadir", "jobTitle": "Senior Property Consultant",
-                             "worksFor": {"@id": f"{SITE}/#business"}, "workLocation": {"@type": "City", "name": "London"},
-                             "knowsAbout": ["Prime London property", "Property search", "Off-market property",
-                                            "Buyer and tenant introductions", "Private sales", "Lettings"],
-                             **({"image": f"{SITE}/assets/img/{PORTRAIT}.jpg"} if PORTRAIT else {})}
-
-page("about.html", f"Alaa Qadir, Senior Property Consultant | {BRAND}",
-     "Alaa Qadir is a one-to-one property consultant in prime London, sourcing opportunities and coordinating introductions to sales and letting agents.",
-     about_body, page_type="ProfilePage", page_extra={"mainEntity": PERSON})
+page("about.html", f"About {BRAND} | Prime London Property Consultancy",
+     f"{BRAND} is a private property consultancy in prime London, sourcing opportunities and coordinating introductions to sales and letting agents.",
+     about_body, page_type="AboutPage", page_extra={"mainEntity": {"@id": f"{SITE}/#business"}})
 
 # ---------------------------------------------------------------- contact
 def webmail(label, gmail, outlook):
@@ -841,8 +825,8 @@ def step_actions(n, last=False):
 
 NEXT = [
     ("Answer three short steps", "What you need, a few details about your brief, and how to reach you."),
-    ("Review and send the email", "Your email app opens with your brief written out for Alaa. Nothing is sent until you press Send."),
-    ("Alaa replies personally", "A private conversation follows, by telephone, email or video call."),
+    ("Review and send the email", "Your email app opens with your brief written out for Crownsmere. Nothing is sent until you press Send."),
+    ("We reply personally", "A private conversation follows, by telephone, email or video call."),
 ]
 next_steps = "".join(f'<li><span class="step-n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(NEXT))
 
@@ -852,11 +836,11 @@ contact_body = f'''
     <div class="enquiry-intro">
       <p class="eyebrow">Contact</p>
       <h1>Share <em>your brief.</em></h1>
-      <p class="lede">Tell Alaa what you need. Three short steps prepare a personal email for you to review and send.</p>
+      <p class="lede">Tell us what you need. Three short steps prepare a personal email for you to review and send.</p>
     </div>
 
     <div class="form-card" id="brief">
-      <form class="letter-form" action="mailto:{ALAA}" method="POST" enctype="text/plain" novalidate>
+      <form class="letter-form" action="mailto:{EMAIL}" method="POST" enctype="text/plain" novalidate>
         <input type="hidden" name="source" value="crownsmere.com/contact">
         <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
 
@@ -864,7 +848,7 @@ contact_body = f'''
         <p class="step-count" aria-live="polite"></p>
 
         <div class="step" data-step="1">
-          <h2 class="step-title" tabindex="-1">What can I help you with?</h2>
+          <h2 class="step-title" tabindex="-1">How can we help?</h2>
           <fieldset class="field choices">
             <legend>I am looking to</legend>
             {choice("request", "Buy a home", required=True)}{choice("request", "Rent a home")}{choice("request", "Sell privately")}{choice("request", "Let my property")}{choice("request", "Invest")}{choice("request", "Seek advice")}
@@ -874,7 +858,7 @@ contact_body = f'''
         </div>
 
         <div class="step" data-step="2">
-          <h2 class="step-title" tabindex="-1">Tell me about it.</h2>
+          <h2 class="step-title" tabindex="-1">Tell us about it.</h2>
           <div class="field"><label for="f-brief">Your brief <span class="opt">(optional)</span></label><textarea id="f-brief" name="brief" rows="4" maxlength="3000" placeholder="The kind of property, size, must-haves, anything that matters to you"></textarea></div>
           <div class="field-row">
             <div class="field"><label for="f-area">Preferred areas <span class="opt">(optional)</span></label><input id="f-area" type="text" name="areas" placeholder="e.g. Belgravia, Chelsea"></div>
@@ -884,7 +868,7 @@ contact_body = f'''
         </div>
 
         <div class="step" data-step="3">
-          <h2 class="step-title" tabindex="-1">How may I reach you?</h2>
+          <h2 class="step-title" tabindex="-1">How may we reach you?</h2>
           <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
           <div class="field-row">
             <div class="field"><label for="f-email">Email address</label><input id="f-email" type="email" name="email" autocomplete="email" inputmode="email" required></div>
@@ -904,7 +888,7 @@ contact_body = f'''
         <p class="form-status" role="status" aria-live="polite"></p>
         <div class="contact-mail-backup" hidden>
           <h3>Your email is ready.</h3>
-          <p>Your email app should open with a private letter to Alaa. Please review it and press <strong>Send</strong>. If nothing opens, use the buttons below to keep your enquiry.</p>
+          <p>Your email app should open with a private letter to Crownsmere. Please review it and press <strong>Send</strong>. If nothing opens, use the buttons below to keep your enquiry.</p>
           <div class="btn-row">
             <a class="btn btn-primary" data-contact-email href="mailto:{EMAIL}">Open prepared email{ARROW}</a>
             <button class="btn btn-ghost" type="button" data-contact-copy>Copy my enquiry</button>
@@ -942,15 +926,15 @@ page("contact.html", f"Contact {BRAND} | Share Your Property Brief",
 # ---------------------------------------------------------------- students (English and Arabic)
 # Each language has its own page (students.html, students-ar.html), linked by hreflang so search
 # engines show Arabic speakers the Arabic page. assets/student.js runs the form and prepares the email.
-# Field names and option values stay in English so Alaa receives consistent emails.
+# Field names and option values stay in English, so every enquiry arrives in the same form.
 STUDENT = {
     "en": dict(
         dir="ltr", eyebrow="International student services",
         h1="Your London home. <em>A simpler start.</em>",
-        lede="Studying in London but don't have a UK guarantor? Tell Alaa what you need. Crownsmere can help you explore rental options and professional guarantor services accepted by participating landlords.",
+        lede="Studying in London but don't have a UK guarantor? Tell us what you need. Crownsmere can help you explore rental options and professional guarantor services accepted by participating landlords.",
         note="Initial enquiries are free. Guarantor approval and landlord acceptance are never guaranteed.",
         form_h="Start your enquiry",
-        form_p="A free initial enquiry. Your mail app will open with a prepared message to Alaa.",
+        form_p="A free initial enquiry. Your mail app will open with a prepared message to Crownsmere.",
         language="English",
         progress=["Your plans", "Your situation", "Your details"],
         s0="What are you looking for?", service_legend="What help do you need? *",
@@ -974,8 +958,8 @@ STUDENT = {
         property_opts=[("Need to find a property", "No — I need to find one"), ("Already found a property", "Yes — an agent / landlord has a property"),
                        ("Comparing options", "I am still comparing options")],
         areas="Preferred London areas", areas_ph="Optional — e.g. Kensington, Chelsea",
-        notes="Anything else Alaa should know?", notes_ph="Optional — property type, university location, timing… Please don't enter passport or bank details.",
-        s2="How can Alaa contact you?", name="Full name *", email="Email address *", phone="Phone / WhatsApp number",
+        notes="Anything else we should know?", notes_ph="Optional — property type, university location, timing… Please don't enter passport or bank details.",
+        s2="How can we contact you?", name="Full name *", email="Email address *", phone="Phone / WhatsApp number",
         contact_legend="Preferred contact method", contact=[("Email", "Email"), ("Phone", "Phone call"), ("WhatsApp", "WhatsApp")],
         consent='I agree that Crownsmere Estate may contact me about this enquiry. I have read the <a href="privacy.html">privacy notice</a>. My information will not be shared with an estate agent or guarantor provider without further agreement.',
         submit="Continue to email",
@@ -983,7 +967,7 @@ STUDENT = {
         status=dict(invalid="Please complete the required fields.", phone="Please check the phone number (7–15 digits).",
                     sending="Preparing your email…", error="Your email is ready. Open your email app and press Send."),
         fb_label="Alternative enquiry delivery", fb_h="Your email draft is ready",
-        fb_p="Your completed application is ready in a professionally formatted email addressed to Alaa, with a copy to Crownsmere. Review it and press <strong>Send</strong> in your mail app. If no email app opens, use the buttons below; your answers remain on this page.",
+        fb_p="Your completed application is ready in a professionally formatted email addressed to Crownsmere. Review it and press <strong>Send</strong> in your mail app. If no email app opens, use the buttons below; your answers remain on this page.",
         fb_open="Open prepared email", fb_copy="Copy completed enquiry", fb_text="Your completed enquiry",
         webmail=("Use webmail instead:", "Open in Gmail", "Open in Outlook"),
         advice_h="Good to know",
@@ -997,10 +981,10 @@ STUDENT = {
     "ar": dict(
         dir="rtl", eyebrow="خدمات الطلاب الدوليين",
         h1="منزلك في لندن. <em>بداية أسهل.</em>",
-        lede="تدرس في لندن وليس لديك ضامن مقيم في المملكة المتحدة؟ أخبر مستشارتنا العقارية علا بما تحتاج إليه. تساعدك Crownsmere على استكشاف خيارات الإيجار وخدمات الضمان التي قد يقبلها الملاك.",
+        lede="تدرس في لندن وليس لديك ضامن مقيم في المملكة المتحدة؟ أخبرنا بما تحتاج إليه. تساعدك Crownsmere على استكشاف خيارات الإيجار وخدمات الضمان التي قد يقبلها الملاك.",
         note="الاستفسار الأولي مجاني. تخضع الموافقة على الضمان وقبول المالك لشروط الجهات المعنية.",
         form_h="ابدأ طلب المساعدة",
-        form_p="استفسار أولي مجاني. سيفتح البريد الإلكتروني برسالة موجهة إلى علا لمراجعتها وإرسالها.",
+        form_p="استفسار أولي مجاني. سيفتح البريد الإلكتروني برسالة موجهة إلى Crownsmere لمراجعتها وإرسالها.",
         language="Arabic",
         progress=["احتياجاتك", "وضعك الحالي", "بيانات التواصل"],
         s0="ما نوع المساعدة التي تحتاجها؟", service_legend="ما المساعدة المطلوبة؟ *",
@@ -1024,8 +1008,8 @@ STUDENT = {
         property_opts=[("Need to find a property", "لا، أبحث عن عقار"), ("Already found a property", "نعم، لدي عقار لدى وكيل أو مالك"),
                        ("Comparing options", "ما زلت أقارن الخيارات")],
         areas="المناطق المفضلة في لندن", areas_ph="اختياري — مثال: كنسينغتون، تشيلسي",
-        notes="هل هناك تفاصيل أخرى تريد إخبار علا بها؟", notes_ph="اختياري — نوع العقار والموقع والتوقيت. لا تُدخل تفاصيل جواز السفر أو الحساب البنكي.",
-        s2="كيف تتواصل معك علا؟", name="الاسم الكامل *", email="البريد الإلكتروني *", phone="رقم الهاتف أو واتساب",
+        notes="هل هناك تفاصيل أخرى تريد إخبارنا بها؟", notes_ph="اختياري — نوع العقار والموقع والتوقيت. لا تُدخل تفاصيل جواز السفر أو الحساب البنكي.",
+        s2="كيف نتواصل معك؟", name="الاسم الكامل *", email="البريد الإلكتروني *", phone="رقم الهاتف أو واتساب",
         contact_legend="طريقة التواصل المفضلة", contact=[("Email", "البريد الإلكتروني"), ("Phone", "مكالمة هاتفية"), ("WhatsApp", "واتساب")],
         consent='أوافق على تواصل Crownsmere Estate معي بشأن هذا الطلب. وقد قرأت <a href="privacy.html">سياسة الخصوصية</a>. لن تتم مشاركة بياناتي مع وكيل عقاري أو مقدم خدمة ضمان دون موافقتي الإضافية.',
         submit="المتابعة إلى البريد الإلكتروني",
@@ -1033,7 +1017,7 @@ STUDENT = {
         status=dict(invalid="يرجى تعبئة الحقول المطلوبة.", phone="يرجى التأكد من رقم الهاتف (7 إلى 15 رقماً).",
                     sending="جارٍ تجهيز البريد الإلكتروني…", error="رسالتك جاهزة. افتح تطبيق البريد واضغط إرسال."),
         fb_label="طريقة بديلة لإرسال الاستفسار", fb_h="رسالة طلبك جاهزة",
-        fb_p="تم تجهيز طلبك في رسالة بريد إلكتروني منظمة موجهة إلى علا، مع إرسال نسخة إلى Crownsmere. راجع الرسالة واضغط <strong>إرسال</strong> من تطبيق البريد. إذا لم يفتح التطبيق، استخدم الأزرار أدناه وستبقى إجاباتك محفوظة هنا.",
+        fb_p="تم تجهيز طلبك في رسالة بريد إلكتروني منظمة موجهة إلى Crownsmere. راجع الرسالة واضغط <strong>إرسال</strong> من تطبيق البريد. إذا لم يفتح التطبيق، استخدم الأزرار أدناه وستبقى إجاباتك محفوظة هنا.",
         fb_open="فتح البريد المُجهّز", fb_copy="نسخ الطلب المكتمل", fb_text="تفاصيل طلبك",
         webmail=("أو استخدم البريد عبر المتصفح:", "فتح في Gmail", "فتح في Outlook"),
         advice_h="معلومات مهمة",
@@ -1070,7 +1054,7 @@ def student_panel(lang):
     </div>
     <div class="student-application form-card" id="{lang}-form">
       <div class="student-form-header"><h2>{s["form_h"]}</h2><p>{s["form_p"]}</p></div>
-      <form class="student-form" action="mailto:{ALAA}" method="POST" enctype="text/plain" data-form-lang="{lang}">
+      <form class="student-form" action="mailto:{EMAIL}" method="POST" enctype="text/plain" data-form-lang="{lang}">
         <input type="hidden" name="source" value="crownsmere.com/students">
         <input type="hidden" name="language" value="{s["language"]}">
         <div class="std-hp" aria-hidden="true"><label for="{lang}-hp">Leave empty</label><input id="{lang}-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
@@ -1110,7 +1094,7 @@ def student_panel(lang):
           <h4>{s["fb_h"]}</h4>
           <p>{s["fb_p"]}</p>
           <div class="std-fallback-actions">
-            <a class="btn btn-primary std-email-link" data-email-fallback href="mailto:{ALAA}?cc=hello%40crownsmere.com">{s["fb_open"]} <span aria-hidden="true">{s["arrow"]}</span></a>
+            <a class="btn btn-primary std-email-link" data-email-fallback href="mailto:{EMAIL}">{s["fb_open"]} <span aria-hidden="true">{s["arrow"]}</span></a>
             <button class="btn btn-ghost" type="button" data-copy-fallback>{s["fb_copy"]}</button>
           </div>
           {webmail(*s["webmail"])}
@@ -1155,7 +1139,7 @@ privacy_body = f'''
     <p class="updated">Last updated {UPDATED}</p>
 
     <h2>Who we are</h2>
-    <p>{BRAND} is a private property consultancy based in London, United Kingdom. Its principal is {BUSINESS["principal"]}. For the purposes of UK data protection law, {BRAND} is the controller of the personal information described here. You can contact us about privacy at any time at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <p>{BRAND} is a private property consultancy based in London, United Kingdom.{" Its principal is " + BUSINESS["principal"] + "." if BUSINESS["principal"] else ""} For the purposes of UK data protection law, {BRAND} is the controller of the personal information described here. You can contact us about privacy at any time at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
     <h2>What we collect</h2>
     <p>Only what you choose to share: your name, email address and telephone number, how and when you prefer to be contacted, and the details of your request (for example the kind of property you are looking for, preferred areas, budget and timeframe). Student enquiries may also include your university, your housing and guarantor situation and whether you have found a property. If you write to us or call, we also keep that correspondence. Please do not submit passport details, bank statements or identity documents through these public enquiry forms.</p>
@@ -1210,7 +1194,7 @@ notfound_body = f'''
   <div class="wrap">
     <p class="eyebrow">Page not found</p>
     <h1>This page has gone <em>off-market.</em></h1>
-    <p class="lede">The page you were looking for is not here, but the right property may well be. Let me help you find it.</p>
+    <p class="lede">The page you were looking for is not here, but the right property may well be. Let us help you find it.</p>
     <div class="btn-row">
       {btn(link("index.html"), "Return home")}
       {btn("contact.html", "Share your brief", "ghost", arrow=False)}

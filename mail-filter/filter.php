@@ -5,7 +5,7 @@
  *
  * cPanel pipes every message that arrives at hello@ into this script (stdin).
  * Claude reads it and decides whether it is genuine business correspondence.
- * Genuine mail is forwarded to Alaa with a one-line summary on top; spam,
+ * Genuine mail is forwarded to the private inbox in config.php with a one-line summary on top; spam,
  * cold sales pitches and irrelevant mail are logged and go no further.
  *
  * Safety rules:
@@ -203,7 +203,7 @@ function classify(array $config, array $mail): array
 function systemPrompt(): string
 {
     return <<<TXT
-You screen the public inbox (hello@crownsmere.com) of Crownsmere Estate, a private, by-request property service in prime London. Alaa Qadir is its Senior Property Consultant and reads the mail you forward. Crownsmere is not a typical estate agency with listings: clients share a brief (a home to buy or rent, an investment, a discreet private sale or letting, or independent advice) and Alaa searches personally, on and off the market, through a discreet network of owners, agents and advisers. Your job is to decide whether each email deserves Alaa's personal attention.
+You screen the public inbox (hello@crownsmere.com) of Crownsmere Estate, a private, by-request property service in prime London. Its property team reads the mail you forward. Crownsmere is not a typical estate agency with listings: clients share a brief (a home to buy or rent, an investment, a discreet private sale or letting, or independent advice) and Crownsmere searches personally, on and off the market, through a discreet network of owners, agents and advisers. Your job is to decide whether each email deserves the team's personal attention.
 
 Forward ("forward") anything a busy property consultant would want to see, including:
 - Briefs and enquiries from prospective or existing clients: people looking to buy, rent or invest, owners wanting a discreet sale or letting, requests for advice, a valuation or a call back, including briefs arriving via the website contact form.
@@ -220,7 +220,7 @@ Discard ("discard"):
 - Mail with nothing to do with Crownsmere or property, and automated notifications with no action needed.
 - Website form submissions that are obviously junk (gibberish, link spam, sales pitches pasted into the form).
 
-When unsure, forward: a missed client costs far more than a stray email. Keep confidence honest; use a low confidence when the call is close. The summary is one plain sentence for Alaa saying who wrote and what they want. The reason is one short sentence explaining the decision. Write in British English.
+When unsure, forward: a missed client costs far more than a stray email. Keep confidence honest; use a low confidence when the call is close. The summary is one plain sentence for the team saying who wrote and what they want. The reason is one short sentence explaining the decision. Write in British English.
 TXT;
 }
 
@@ -249,7 +249,7 @@ function decisionSchema(): array
 // Forwarding
 
 /**
- * Build a fresh message from hello@ to Alaa with the original attached intact.
+ * Build a fresh message from hello@ to the forwarding inbox with the original attached intact.
  * Sending as a new message (rather than re-sending the original) keeps SPF/DMARC
  * happy; Reply-To points at the original sender so "Reply" goes straight to them.
  */

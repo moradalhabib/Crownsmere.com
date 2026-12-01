@@ -29,7 +29,7 @@ async function complete(page){
   await page.goto('/contact.html');
   const form=page.locator('form.letter-form');
   await expect(form).toBeVisible();
-  await expect(form).toHaveAttribute('action','mailto:alaa.qadir@crownsmere.com');
+  await expect(form).toHaveAttribute('action','mailto:hello@crownsmere.com');
   await tick(form.locator('input[name="request"][value="Rent a home"]'));
   await nextStep(form, 2);
   await form.locator('textarea[name="brief"]').fill('Furnished two-bedroom flat in Chelsea.');
@@ -55,18 +55,18 @@ test('general website brief opens a well-organised email draft, not a third-part
   expect(await page.evaluate(()=>window.__openedDraft)).toBe(href); // the mail app opens this same draft
   const url=new URL(href);
   expect(url.protocol).toBe('mailto:');
-  expect(url.pathname).toBe('alaa.qadir@crownsmere.com');
-  expect(url.searchParams.get('cc')).toBe('hello@crownsmere.com');
+  expect(url.pathname).toBe('hello@crownsmere.com');
+  expect(url.searchParams.get('cc')).toBeNull();
   expect(url.searchParams.get('subject')).toContain('Crownsmere QA Contact');
   const body=url.searchParams.get('body');
-  expect(body).toContain('Dear Alaa');
+  expect(body).toContain('Dear Crownsmere Estate');
   expect(body).toContain('Furnished two-bedroom flat in Chelsea.');
   expect(body).toContain('qa-contact@example.org');
   expect(body).toContain('+447700900123');
   expect(body).toContain('crownsmere.com/contact.html');
   const gmail=new URL(await backup.locator('[data-webmail="gmail"]').getAttribute('href'));
-  expect(gmail.searchParams.get('to')).toBe('alaa.qadir@crownsmere.com');
-  expect(gmail.searchParams.get('cc')).toBe('hello@crownsmere.com');
+  expect(gmail.searchParams.get('to')).toBe('hello@crownsmere.com');
+  expect(gmail.searchParams.get('cc')).toBeNull();
   expect(gmail.searchParams.get('body')).toContain('Furnished two-bedroom flat in Chelsea.');
   await backup.locator('[data-contact-copy]').click();
   await expect(backup.locator('[data-contact-feedback]')).not.toBeEmpty();

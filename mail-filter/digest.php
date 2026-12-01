@@ -3,7 +3,7 @@
 /**
  * Crownsmere Estate — daily digest of filtered mail
  *
- * Run once a day from a cPanel cron job. Emails Alaa a short list of the
+ * Run once a day from a cPanel cron job. Emails the forwarding inbox a short list of the
  * messages the filter held back in the last 24 hours (sender, subject and the
  * reason), so anything misjudged can be found in the hello@ mailbox.
  * Sends nothing on days when nothing was filtered.

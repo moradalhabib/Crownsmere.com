@@ -187,7 +187,7 @@ h3 { font-weight: 400; }
 .callout { border-radius:5px; background:var(--bg-alt); box-shadow:none; border:1px solid var(--line-strong); }
 .tags li { border-radius:2px; padding:9px 15px; }
 
-/* Person-led About, preserving an architectural image rather than inventing Alaa's portrait. */
+/* About page: an architectural image rather than an invented portrait. */
 .profile-hero { padding:90px 0 70px; background:#f3efe7; }
 .profile { grid-template-columns:1fr 0.82fr; gap:8vw; min-height:570px; }
 .profile-copy h1 { font-size:clamp(75px,10vw,146px); }

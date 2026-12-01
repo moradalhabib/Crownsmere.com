@@ -42,7 +42,7 @@ class PropertyBuildTest(unittest.TestCase):
         def btn(url, label, kind="primary", *args, **kwargs):
             return '<a href="' + url + '">' + label + "</a>"
         self.ctx = {"OUT": str(self.root), "SITE": "https://crownsmere.com",
-                    "BRAND": "Crownsmere Estate", "ALAA": "alaa.qadir@crownsmere.com",
+                    "BRAND": "Crownsmere Estate", "EMAIL": "hello@crownsmere.com",
                     "page": page, "btn": btn, "CRUMBS": {}, "SECTION_OF": {}}
 
     def records(self, items):
@@ -74,7 +74,7 @@ class PropertyBuildTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Refusing to publish"):
             build_properties(self.ctx)
 
-    def test_approved_property_has_detail_and_enquiry_for_alaa(self):
+    def test_approved_property_has_detail_and_enquiry_to_hello(self):
         row = ready_row()
         self.add_image(row)
         self.records([row])
@@ -85,7 +85,7 @@ class PropertyBuildTest(unittest.TestCase):
         self.assertIn("£1,250,000", index)
         self.assertIn(row["title"], index)
         self.assertIn("data-property-enquiry", detail)
-        self.assertIn("alaa.qadir@crownsmere.com", detail)
+        self.assertIn("mailto:hello@crownsmere.com", detail)
         self.assertIn("without my separate agreement", detail)
         self.assertNotIn(row["private_owner_email"], detail)
         self.assertIn(result[0], self.ctx["CRUMBS"])

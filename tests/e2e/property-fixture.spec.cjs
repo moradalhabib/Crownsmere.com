@@ -33,7 +33,7 @@ test('published property appears in the catalogue and all filters work', async (
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('detail page shows real fixture facts, has no injected script and routes enquiry to Alaa', async ({ page }) => {
+test('detail page shows real fixture facts, has no injected script and routes enquiry to hello@', async ({ page }) => {
   await page.goto('/property-qa-fictional-apartment.html');
   await expect(page.locator('h1')).toContainText('QA Fictional Apartment');
   await expect(page.locator('.property-detail-price')).toContainText('£4,321 pcm');
@@ -41,7 +41,7 @@ test('detail page shows real fixture facts, has no injected script and routes en
   await expect.poll(() => page.locator('.property-gallery-photo img').evaluate(img => img.complete && img.naturalWidth > 0))
     .toBe(true);
   await expect(page.locator('.property-facts')).toContainText('Bedrooms');
-  await expect(page.locator('form[data-property-enquiry]')).toHaveAttribute('action','mailto:alaa.qadir@crownsmere.com');
+  await expect(page.locator('form[data-property-enquiry]')).toHaveAttribute('action','mailto:hello@crownsmere.com');
   expect(await page.locator('main').innerText()).toContain("<script>alert('xss')</script>");
   await expect(page.locator('main script')).toHaveCount(0);
   const form = page.locator('form[data-property-enquiry]');
@@ -55,8 +55,8 @@ test('detail page shows real fixture facts, has no injected script and routes en
   expect(raw).toBeTruthy();
   const draft = new URL(raw);
   expect(draft.protocol).toBe('mailto:');
-  expect(draft.pathname).toBe('alaa.qadir@crownsmere.com');
-  expect(draft.searchParams.get('cc')).toBe('hello@crownsmere.com');
+  expect(draft.pathname).toBe('hello@crownsmere.com');
+  expect(draft.searchParams.get('cc')).toBeNull();
   expect(draft.searchParams.get('subject')).toContain('CME-QA-ONLY');
   expect(draft.searchParams.get('body')).toContain('visitor@example.test');
   expect(draft.searchParams.get('body')).toContain('No introduction to another agent is authorised');

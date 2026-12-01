@@ -117,8 +117,8 @@ def build_properties(ctx):
       <div class="property-empty-copy">
         <p class="eyebrow">Crownsmere Estate · Private introductions</p>
         <h2>Every home begins <em>with a conversation.</em></h2>
-        <p>Our public collection is being prepared. Tell Alaa about your preferred London area, architectural character and the kind of home you are seeking.</p>
-        <a class="btn btn-primary" href="contact.html">Tell Alaa your brief</a>
+        <p>Our public collection is being prepared. Tell us about your preferred London area, architectural character and the kind of home you are seeking.</p>
+        <a class="btn btn-primary" href="contact.html">Share your brief</a>
         <p class="property-empty-note">No properties are publicly listed yet. Image is illustrative.</p>
       </div>
     </div>''' if not active else ""
@@ -133,8 +133,8 @@ def build_properties(ctx):
   <div class="wrap property-index-intro">
     <p class="eyebrow">Private property · Crownsmere Estate</p>
     <h1>London homes, <em>the Crownsmere way.</em></h1>
-    <p class="lede">A considered collection of London addresses for sale and rent. Every enquiry begins personally with Alaa Qadir before any introduction to the appointed agent.</p>
-    <div class="btn-row">{btn("contact.html", "Ask Alaa about private opportunities", "ghost")}</div>
+    <p class="lede">A considered collection of London addresses for sale and rent. Every enquiry begins personally with Crownsmere before any introduction to the appointed agent.</p>
+    <div class="btn-row">{btn("contact.html", "Ask about private opportunities", "ghost")}</div>
   </div>
 </section>
 <section class="sec sec-tight property-catalogue" aria-labelledby="properties-title">
@@ -146,24 +146,24 @@ def build_properties(ctx):
     </div>
     <div class="property-grid" data-property-grid>{cards}</div>
 {empty}
-    <p class="property-none" data-filter-empty hidden>No properties match those filters. Try a wider search or <a href="contact.html">ask Alaa directly</a>.</p>
+    <p class="property-none" data-filter-empty hidden>No properties match those filters. Try a wider search or <a href="contact.html">ask us directly</a>.</p>
   </div>
 </section>
 <section class="sec sec-alt property-guidance"><div class="wrap">
   <p class="eyebrow">The Crownsmere introduction</p><h2>Personally considered. <em>Professionally connected.</em></h2>
   <div class="property-guidance-grid">
     <div><span>01</span><h3>Choose a home</h3><p>Browse the public collection or describe the property you have in mind.</p></div>
-    <div><span>02</span><h3>Speak to Alaa</h3><p>Alaa reviews every enquiry personally, confirms your requirements and discusses an introduction.</p></div>
-    <div><span>03</span><h3>Meet the appointed agent</h3><p>With your agreement, Alaa coordinates a handover to the agent responsible for viewings and the transaction.</p></div>
+    <div><span>02</span><h3>Speak to Crownsmere</h3><p>We review every enquiry personally, confirm your requirements and discuss an introduction.</p></div>
+    <div><span>03</span><h3>Meet the appointed agent</h3><p>With your agreement, we coordinate a handover to the agent responsible for viewings and the transaction.</p></div>
   </div>
 </div></section>
 <section class="sec cta"><div class="wrap">
   <p class="eyebrow">Private opportunities</p><h2>Not seeing <em>the right home?</em></h2>
-  <p class="lede">Some of the finest opportunities never appear online. Tell Alaa what matters most.</p>
+  <p class="lede">Some of the finest opportunities never appear online. Tell us what matters most.</p>
   <div class="btn-row">{btn("contact.html", "Share your requirements")}</div>
 </div></section>'''
     page("properties.html", "London Properties for Sale & Rent | " + brand,
-         "Explore Crownsmere's curated London property collection. Enquire with Alaa Qadir about homes for sale, to rent and private opportunities.",
+         "Explore Crownsmere's curated London property collection. Enquire with Crownsmere about homes for sale, to rent and private opportunities.",
          list_body, page_type="CollectionPage", scripts='\n<script src="assets/property.js" defer></script>')
 
     details = []
@@ -219,9 +219,9 @@ def build_properties(ctx):
       <p class="fine">All particulars are subject to confirmation with the appointed agent. Images and descriptions relate to this property and are published with authority.</p>
     </div>
     <aside class="property-enquire" aria-labelledby="property-enquire-title">
-      <p class="eyebrow">A personal introduction</p><h2 id="property-enquire-title">Enquire with <em>Alaa.</em></h2>
-      <p>Your enquiry reaches Crownsmere first. Alaa will discuss your requirements and arrange a relevant agent introduction only with your agreement.</p>
-      <form data-property-enquiry data-ref="{ref}" data-title="{ptitle}" action="mailto:{ctx["ALAA"]}" method="post" enctype="text/plain">
+      <p class="eyebrow">A personal introduction</p><h2 id="property-enquire-title">Enquire with <em>Crownsmere.</em></h2>
+      <p>Your enquiry reaches Crownsmere first. We will discuss your requirements and arrange a relevant agent introduction only with your agreement.</p>
+      <form data-property-enquiry data-ref="{ref}" data-title="{ptitle}" action="mailto:{ctx["EMAIL"]}" method="post" enctype="text/plain">
         <div class="field"><label for="p-name">Full name</label><input id="p-name" type="text" name="name" autocomplete="name" required maxlength="90"></div>
         <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" name="email" autocomplete="email" required maxlength="180"></div>
         <div class="field"><label for="p-phone">Telephone <span class="opt">(optional)</span></label><input id="p-phone" type="tel" name="phone" autocomplete="tel" maxlength="35"></div>
@@ -231,12 +231,12 @@ def build_properties(ctx):
         <p class="fine">Your email app opens a prepared message. Nothing is sent until you press Send.</p>
         <div class="property-email-ready" data-property-ready hidden>
           <p><strong>Email prepared.</strong> Please review and send it using your mail app.</p>
-          <a href="mailto:{ctx["ALAA"]}?subject={subject}" data-property-mailto>Open prepared email</a>
+          <a href="mailto:{ctx["EMAIL"]}?subject={subject}" data-property-mailto>Open prepared email</a>
           <button type="button" data-property-copy>Copy enquiry</button>
           <p data-property-feedback role="status"></p>
         </div>
       </form>
-      <p class="property-direct-email">Prefer email? <a href="mailto:{ctx["ALAA"]}?subject={subject}">Contact Alaa directly</a>.</p>
+      <p class="property-direct-email">Prefer email? <a href="mailto:{ctx["EMAIL"]}?subject={subject}">Email Crownsmere directly</a>.</p>
     </aside>
   </div>
 </section>
@@ -247,7 +247,7 @@ def build_properties(ctx):
                       "offers":{"@type":"Offer","price":int(row["price"]),"priceCurrency":"GBP",
                                 "url":site+"/"+path}}
         page(path, row["title"] + " | " + brand,
-             (row["title"] + " in " + row["area"] + ". Enquire through Alaa Qadir at Crownsmere Estate.")[:160],
+             (row["title"] + " in " + row["area"] + ". Enquire through Crownsmere Estate.")[:160],
              detail_body, extra_ld=[structured], scripts='\n<script src="assets/property.js" defer></script>')
         details.append(path)
     return details

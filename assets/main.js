@@ -156,7 +156,7 @@
     });
   }
 
-  /* The brief, written out as a short letter to Alaa */
+  /* The brief, written out as a short letter to Crownsmere */
   var val = function (name) {
     var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]:not([type="radio"])');
     return el ? String(el.value || "").trim() : "";
@@ -192,7 +192,7 @@
       if (time && time !== "Any time" && how !== "Email") c += ", ideally in the " + time.toLowerCase();
       paras.push(c + ".");
     }
-    return "Dear Alaa,\n\n" + paras.join("\n\n") + "\n\nWith kind regards,\n" + name;
+    return "Dear Crownsmere Estate,\n\n" + paras.join("\n\n") + "\n\nWith kind regards,\n" + name;
   };
 
   /* If the mail app does not open, the visitor can open the draft again, use webmail, or copy it. */
@@ -206,7 +206,7 @@
     backupCopy.addEventListener("click", function () {
       var value = backupField ? backupField.value : "";
       if (!value) return;
-      var copied = function () { if (backupFeedback) backupFeedback.textContent = "Copied. Paste your brief into an email to Alaa and press Send."; };
+      var copied = function () { if (backupFeedback) backupFeedback.textContent = "Copied. Paste your brief into an email to hello@crownsmere.com and press Send."; };
       var manual = function () {
         if (backupLabel) backupLabel.hidden = false;
         if (backupField) { backupField.focus(); backupField.select(); }
@@ -242,17 +242,15 @@
       "Preferred contact: " + String(data.preferred_contact || "Either") + "\n" +
       "Best time to call: " + String(data.best_time || "Any time") + "\n\n" +
       "Prepared at crownsmere.com/contact.html";
-    var recipient = "alaa.qadir@crownsmere.com";
-    var copyRecipient = "hello@crownsmere.com";
-    var draft = "mailto:" + recipient + "?cc=" + encodeURIComponent(copyRecipient) +
-      "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var recipient = "hello@crownsmere.com";
+    var draft = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     if (backupLink) backupLink.href = draft;
     var q = function (o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); };
     var gmail = mailBackup && mailBackup.querySelector('[data-webmail="gmail"]');
     var outlook = mailBackup && mailBackup.querySelector('[data-webmail="outlook"]');
-    if (gmail) gmail.href = "https://mail.google.com/mail/?" + q({ view: "cm", fs: "1", to: recipient, cc: copyRecipient, su: subject, body: body });
-    if (outlook) outlook.href = "https://outlook.live.com/mail/0/deeplink/compose?" + q({ to: recipient, cc: copyRecipient, subject: subject, body: body });
-    if (backupField) backupField.value = "To: " + recipient + "\nCc: " + copyRecipient + "\nSubject: " + subject + "\n\n" + body;
+    if (gmail) gmail.href = "https://mail.google.com/mail/?" + q({ view: "cm", fs: "1", to: recipient, su: subject, body: body });
+    if (outlook) outlook.href = "https://outlook.live.com/mail/0/deeplink/compose?" + q({ to: recipient, subject: subject, body: body });
+    if (backupField) backupField.value = "To: " + recipient + "\nSubject: " + subject + "\n\n" + body;
     if (backupFeedback) backupFeedback.textContent = "";
     if (backupLabel) backupLabel.hidden = true;
     if (mailBackup) mailBackup.hidden = false;
