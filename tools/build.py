@@ -14,9 +14,12 @@ from html import escape as html_escape
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://crownsmere.com"
 BRAND = "Crownsmere Estate"
-# No telephone number is published: it is shared personally once a brief is received.
 # Every enquiry form prepares an email to EMAIL; the visitor sends it from their own mail app.
 EMAIL = "hello@crownsmere.com"
+PHONE = "+44 7404 567902"           # the business number (December 2026): Contact page, footer and structured data
+PHONE_TEL = PHONE.replace(" ", "")
+PHONE_HTML = PHONE.replace(" ", "&nbsp;")   # shown with non-breaking spaces, so it never wraps
+PARENT = ("Traveluxe London", "https://traveluxelondon.com")   # Crownsmere Estate is part of Traveluxe London
 UPDATED = "1 December 2026"          # the privacy notice's "Last updated" date
 UPDATED_ISO = "2026-12-01"
 SITE_UPDATED_ISO = "2026-12-01"     # when the pages last changed: the sitemap and the pages' structured data
@@ -121,7 +124,7 @@ ORG = {
     "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": f"{SITE}/#business",
     "name": BRAND,
     "description": "A private, by-request property search and consultancy service in prime London: clients share a brief and Crownsmere finds the right property, on and off the market.",
-    "url": f"{SITE}/", "email": EMAIL,
+    "url": f"{SITE}/", "email": EMAIL, "telephone": PHONE_TEL,
     "alternateName": "Crownsmere",
     "image": f"{SITE}/assets/img/townhouse.jpg",
     "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/monogram.png", "width": 330, "height": 518},
@@ -129,7 +132,8 @@ ORG = {
                    ["Mayfair", "Belgravia", "Knightsbridge", "Chelsea", "Kensington", "Holland Park",
                     "Notting Hill", "Marylebone", "St John’s Wood", "Hampstead"]],
     "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"},
-    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL,
+    "parentOrganization": {"@type": "Organization", "name": PARENT[0], "url": PARENT[1]},
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "telephone": PHONE_TEL,
                      "availableLanguage": ["English", "Arabic"]},
     "knowsLanguage": ["en-GB", "ar"],
     "slogan": "A more personal London.",
@@ -321,14 +325,14 @@ def footer(current, lang="en"):
     <div class="ft-brand">
       <a class="ft-mark" href="{link("index.html")}" aria-label="{BRAND}, home">{LOGO(lazy=True)}<span class="wm"><b>CROWNSMERE</b><small>Estate</small></span></a>
       <p>A more personal London. Considered addresses, discreet introductions.</p>
-      <a class="ft-mail" href="mailto:{EMAIL}">{EMAIL}</a>
+      <div class="ft-contact"><a class="ft-mail" href="mailto:{EMAIL}">{EMAIL}</a><a class="ft-mail" href="tel:{PHONE_TEL}">{PHONE_HTML}</a></div>
     </div>
     <nav class="ft-nav" aria-label="Footer">
       <div><p class="ft-h"><a href="services.html">Services</a></p><ul>{services}</ul></div>
       <div><p class="ft-h">Crownsmere</p><ul>{more}</ul></div>
     </nav>
     <p class="crownsmere-footer-masthead" aria-hidden="true">CROWNSMERE</p>
-    <p class="ft-legal">&copy; <span data-year>2026</span> {BRAND} &middot; London, United Kingdom</p>
+    <p class="ft-legal">&copy; <span data-year>2026</span> {BRAND}, part of <a href="{PARENT[1]}">{PARENT[0]}</a> &middot; London, United Kingdom</p>
     {registration()}
   </div>
 </footer>{tabbar(current, lang)}
@@ -745,7 +749,7 @@ about_body = f'''
     <div class="profile-copy">
       <p class="eyebrow">About {BRAND}</p>
       <h1>A private London <em>property consultancy.</em></h1>
-      <p class="lede">{BRAND} sources properties in prime London, speaks personally with prospective buyers and tenants, and coordinates introductions to appointed sales and letting agents.</p>
+      <p class="lede">{BRAND}, part of <a href="{PARENT[1]}">{PARENT[0]}</a>, sources properties in prime London, speaks personally with prospective buyers and tenants, and coordinates introductions to appointed sales and letting agents.</p>
       <ul class="tags tags-sm"><li>Personal service</li><li>Prime London</li><li>Buyers, tenants and owners</li><li>Enquiries in English and Arabic</li></ul>
       <div class="btn-row">
         {btn("contact.html", "Share your brief")}
@@ -905,7 +909,7 @@ contact_body = f'''
       <ol class="steps steps-sm">{next_steps}</ol>
       <dl class="contact-list">
         <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-        <div><dt>Telephone</dt><dd>Shared personally, once your brief is received</dd></div>
+        <div><dt>Telephone</dt><dd><a href="tel:{PHONE_TEL}">{PHONE_HTML}</a></dd></div>
         <div><dt>Consultations</dt><dd>By appointment, London</dd></div>
       </dl>
     </aside>
@@ -1139,7 +1143,7 @@ privacy_body = f'''
     <p class="updated">Last updated {UPDATED}</p>
 
     <h2>Who we are</h2>
-    <p>{BRAND} is a private property consultancy based in London, United Kingdom.{" Its principal is " + BUSINESS["principal"] + "." if BUSINESS["principal"] else ""} For the purposes of UK data protection law, {BRAND} is the controller of the personal information described here. You can contact us about privacy at any time at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <p>{BRAND} is a private property consultancy based in London, United Kingdom, and part of {PARENT[0]}.{" Its principal is " + BUSINESS["principal"] + "." if BUSINESS["principal"] else ""} For the purposes of UK data protection law, {BRAND} is the controller of the personal information described here. You can contact us about privacy at any time at <a href="mailto:{EMAIL}">{EMAIL}</a> or on <a href="tel:{PHONE_TEL}">{PHONE_HTML}</a>.</p>
 
     <h2>What we collect</h2>
     <p>Only what you choose to share: your name, email address and telephone number, how and when you prefer to be contacted, and the details of your request (for example the kind of property you are looking for, preferred areas, budget and timeframe). Student enquiries may also include your university, your housing and guarantor situation and whether you have found a property. If you write to us or call, we also keep that correspondence. Please do not submit passport details, bank statements or identity documents through these public enquiry forms.</p>

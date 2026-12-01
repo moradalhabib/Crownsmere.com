@@ -277,7 +277,7 @@ h3 { font-weight: 400; }
 .ft-nav a:hover,.ft-nav a:focus-visible { color:#fff; }
 .ft-legal { border-top:1px solid #ffffff2b; color:#d6d9dd; padding-top:24px; }
 .ft-reg { color:#c5cbd4; }
-.ft-reg a { color:#e0e3e7; }
+.ft-reg a, .ft-legal a { color:#e0e3e7; }
 
 /* The closing conversation is a deliberate visual chapter. */
 .cta { background:#eae4d8; text-align:center; }

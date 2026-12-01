@@ -467,3 +467,16 @@ test('no page or script names a former consultant, and every enquiry address is 
     expect(addresses.filter(a => a !== 'hello@crownsmere.com'), f).toEqual([]);
   }
 });
+
+test('contact details: the business number and Traveluxe London on every page and in the structured data', async ({page}) => {
+  for (const [url] of pages) {
+    await page.goto(url);
+    await expect(page.locator('.ft a[href="tel:+447404567902"]'), url).toHaveText('+44 7404 567902');
+    await expect(page.locator('.ft-legal a[href="https://traveluxelondon.com"]'), url).toHaveText('Traveluxe London');
+  }
+  await page.goto('/contact.html');
+  await expect(page.locator('.contact-list a[href="tel:+447404567902"]')).toBeVisible();
+  const org = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).find(x => x['@type'] === 'RealEstateAgent');
+  expect(org.telephone).toBe('+447404567902');
+  expect(org.parentOrganization).toEqual({'@type': 'Organization', name: 'Traveluxe London', url: 'https://traveluxelondon.com'});
+});

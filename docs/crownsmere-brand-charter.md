@@ -1,6 +1,6 @@
 # Crownsmere Brand Charter — London Property
 
-**Identity:** Crownsmere Estate. A private, commission-based London property introduction consultancy, with Crownsmere as the first point of contact and qualified appointed agents managing the relevant transactions.
+**Identity:** Crownsmere Estate, part of Traveluxe London. A private, commission-based London property introduction consultancy, with Crownsmere as the first point of contact and qualified appointed agents managing the relevant transactions.
 
 ## What the name should feel like
 

@@ -1,6 +1,6 @@
 # Crownsmere.com
 
-Website of **Crownsmere Estate**, a private, by-request property service in prime London: clients share a brief and Crownsmere finds the right property, on and off the market. A curated public property collection is being added on a development branch; no listing appears publicly until publication and compliance approvals are both recorded. Plain HTML, CSS and JavaScript, hosted on GitHub Pages at crownsmere.com.
+Website of **Crownsmere Estate**, part of Traveluxe London (traveluxelondon.com), a private, by-request property service in prime London: clients share a brief and Crownsmere finds the right property, on and off the market. A curated public property collection is being added on a development branch; no listing appears publicly until publication and compliance approvals are both recorded. Plain HTML, CSS and JavaScript, hosted on GitHub Pages at crownsmere.com.
 
 ## Structure
 - `tools/build.py`: **the source of every page**, including both student pages. Edit the content there and run `python3 tools/build.py` (excluded from the website). The `rebuild-ux` workflow also regenerates the pages on every push to `main`.
@@ -104,7 +104,7 @@ The site sets no cookies and loads nothing from third parties. Website enquiry f
 - `.github/workflows/site-check.yml` checks the live site after every deploy and weekly: certificate validity and expiry, HTTP to HTTPS redirects, security headers, every page, and that private folders are not published.
 
 ## Contact requests
-No telephone number is published on the site; it is shared personally once a client's email has been received. Visitors may use the guided forms to open prefilled emails, or email hello@crownsmere.com directly. Every form addresses hello@crownsmere.com only.
+The business number, +44 7404 567902, is on the Contact page, in every footer and in the structured data (`PHONE` in `tools/build.py`). Visitors may use the guided forms to open prefilled emails, or email hello@crownsmere.com directly. Every form addresses hello@crownsmere.com only.
 
 `contact.html` guides visitors through three steps (request, brief, details). Without JavaScript it shows as one form. It collects the request (buy a home, rent a home, sell privately, let a property, invest, seek advice), the brief, preferred areas, budget or value, timeframe, name, email, telephone, preferred contact method, best time and consent.
 
