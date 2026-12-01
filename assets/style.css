@@ -293,7 +293,7 @@ h2 { font-size: clamp(32px, 2.6vw + 20px, 52px); }
   .story-copy .lead { font-size: 30px; }
 }
 
-/* ---------- Profile (About Alaa) ---------- */
+/* ---------- Profile (About) ---------- */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .profile-hero { padding: 32px 0 8px; }
 .profile { display: grid; gap: 28px; }
@@ -549,6 +549,7 @@ h2 { font-size: clamp(32px, 2.6vw + 20px, 52px); }
 .ft-mark img { width: auto; height: 40px; }
 .ft-brand p { max-width: 30em; margin: 12px 0 6px; font-size: 15px; color: var(--ink-2); }
 .ft-mail { font-weight: 600; text-underline-offset: 4px; }
+.ft-contact { display: flex; flex-wrap: wrap; column-gap: 24px; }
 /* Two columns of links: the services, and the rest of the site. */
 .ft-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
 .ft-nav ul { list-style: none; margin: 0; padding: 0; display: grid; }

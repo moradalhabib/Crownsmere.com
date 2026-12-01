@@ -66,10 +66,9 @@
       "Message:\n" + (message || "Please contact me about this property.") + "\n\n" +
       "I agree to be contacted about this property. No introduction to another agent is authorised by this message.\n\n" +
       "Prepared on crownsmere.com";
-    const to = "alaa.qadir@crownsmere.com";
-    const cc = "hello@crownsmere.com";
-    draft = "mailto:" + to + "?" + query({cc: cc, subject: subject, body: body});
-    plain = "To: " + to + "\nCc: " + cc + "\nSubject: " + subject + "\n\n" + body;
+    const to = "hello@crownsmere.com";
+    draft = "mailto:" + to + "?" + query({subject: subject, body: body});
+    plain = "To: " + to + "\nSubject: " + subject + "\n\n" + body;
     if (reopen) reopen.href = draft;
     if (ready) ready.hidden = false;
     if (feedback) feedback.textContent = "The email is ready; please send it from your email application.";
@@ -84,7 +83,7 @@
       if (!plain) return;
       try {
         await navigator.clipboard.writeText(plain);
-        if (feedback) feedback.textContent = "Enquiry copied. Paste it into your email application and send to Alaa.";
+        if (feedback) feedback.textContent = "Enquiry copied. Paste it into your email application and send to hello@crownsmere.com.";
       } catch (error) {
         if (feedback) {
           feedback.textContent = plain;

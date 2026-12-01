@@ -45,7 +45,7 @@ for(const lang of ['en','ar']){
     for(const [l,u] of [['en-GB','students.html'],['ar','students-ar.html'],['x-default','students.html']]){
       await expect(page.locator('link[rel="alternate"][hreflang="'+l+'"]')).toHaveAttribute('href','https://crownsmere.com/'+u);
     }
-    await expect(page.locator('form.student-form[data-form-lang="'+lang+'"]')).toHaveAttribute('action','mailto:alaa.qadir@crownsmere.com');
+    await expect(page.locator('form.student-form[data-form-lang="'+lang+'"]')).toHaveAttribute('action','mailto:hello@crownsmere.com');
     await expect(panel.locator('button[type="submit"]')).toContainText(lang==='ar'?'البريد الإلكتروني':'email');
     await expect(page.locator('.tabbar a[aria-current="page"]')).toHaveAttribute('href',pageUrl[lang].slice(1));
     await expect(panel.locator('.student-advice')).toContainText(lang==='ar'?'قانون حقوق المستأجرين':'Renters’ Rights Act 2025');
@@ -84,8 +84,8 @@ for(const lang of ['en','ar']){
     expect(await page.evaluate(()=>window.__openedDraft)).toBe(href); // the mail app opens this same draft
     const url=new URL(href);
     expect(url.protocol).toBe('mailto:');
-    expect(url.pathname).toBe('alaa.qadir@crownsmere.com');
-    expect(url.searchParams.get('cc')).toBe('hello@crownsmere.com');
+    expect(url.pathname).toBe('hello@crownsmere.com');
+    expect(url.searchParams.get('cc')).toBeNull();
     const subject=url.searchParams.get('subject');
     expect(subject).toContain('Crownsmere Estate');
     expect(subject).toContain('Crownsmere QA Student');
@@ -139,7 +139,7 @@ test('no-JavaScript student form still has a mailto destination and a visible fi
  await page.goto('http://127.0.0.1:8765/students.html');
  const form=page.locator('form.student-form[data-form-lang="en"]');
  await expect(form).toBeVisible();
- await expect(form).toHaveAttribute('action','mailto:alaa.qadir@crownsmere.com');
+ await expect(form).toHaveAttribute('action','mailto:hello@crownsmere.com');
  await expect(form.locator('button[type="submit"]')).toBeVisible();
  await ctx.close();
 });
@@ -163,12 +163,12 @@ test('on a computer the prepared student email can also open in Gmail or Outlook
  await expect(form.locator('.webmail')).toBeVisible();
  const gmail=new URL(await form.locator('[data-webmail="gmail"]').getAttribute('href'));
  expect(gmail.host).toBe('mail.google.com');
- expect(gmail.searchParams.get('to')).toBe('alaa.qadir@crownsmere.com');
- expect(gmail.searchParams.get('cc')).toBe('hello@crownsmere.com');
+ expect(gmail.searchParams.get('to')).toBe('hello@crownsmere.com');
+ expect(gmail.searchParams.get('cc')).toBeNull();
  expect(gmail.searchParams.get('su')).toContain('Webmail QA');
  expect(gmail.searchParams.get('body')).toContain('qa-webmail@example.org');
  const outlook=new URL(await form.locator('[data-webmail="outlook"]').getAttribute('href'));
- expect(outlook.searchParams.get('to')).toBe('alaa.qadir@crownsmere.com');
+ expect(outlook.searchParams.get('to')).toBe('hello@crownsmere.com');
  expect(outlook.searchParams.get('body')).toContain('STUDENT DETAILS');
  await expect(form.locator('[data-webmail="gmail"]')).toHaveAttribute('rel',/noopener/);
 });
