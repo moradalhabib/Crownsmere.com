@@ -9,3 +9,6 @@ playwright-report/
 # Confidential offline working copies must never enter this public repository.
 data/*.local.json
 data/*.draft.json
+
+# Pages, fonts and drafts tools/brand.py makes the business card files from
+brand/.build/

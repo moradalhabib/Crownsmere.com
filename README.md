@@ -21,6 +21,19 @@ Website of **Crownsmere Estate**, part of Traveluxe London (traveluxelondon.com)
 - `assets/img/`: monogram, photography and the skyline drawing (AVIF and WebP, with JPEG fallbacks). After replacing a photograph, regenerate its AVIF: `python3 -c "from PIL import Image; Image.open('assets/img/NAME.jpg').convert('RGB').save('assets/img/NAME.avif', 'AVIF', quality=60, speed=4)"`
 - `docs/research-2026-10.md`: research notes (law, market, accessibility, speed) behind the October 2026 improvements, with sources; not published
 - `mail-filter/`: AI filter for the hello@ inbox, run on cPanel (see `mail-filter/README.md`; excluded from the website by `_config.yml`)
+- `brand/`: business card (print, gold foil, proof and preflight), digital card, vector monogram, contact file and email signature (see below; excluded from the website by `_config.yml`)
+
+## Business card, digital card and email signature
+Made by `tools/brand.py` from the site's own logo, fonts and colours. Since December 2026 they are Crownsmere Estate's own (`CARD` in that file): "Part of Traveluxe London", the business number +44 7404 567902, hello@crownsmere.com and the website, with no individual named. Everything else is only what the site already states. All in `brand/`:
+- `crownsmere-business-card-print.pdf`: **the file for the printer.** Two pages (front, back), UK size 85 × 55 mm with 3 mm bleed (91 × 61 mm exactly), TrimBox and BleedBox set, everything at least 4 mm inside the trim, no text under 6 pt. Print colour (CMYK) converted with ISO Coated v2 300% (FOGRA39), which caps the ink at 300%, with the profile embedded as the output intent. Text as outlines; images at 300 ppi or more; QR code as vector.
+- `crownsmere-business-card-front.pdf` and `-back.pdf`: the same artwork, one side each. `crownsmere-business-card-print-crop-marks.pdf`: both pages with crop marks on a 105 × 75 mm page, for print shops that cut by hand. `crownsmere-business-card-printer-notes.txt`: what to tell the print shop.
+- `crownsmere-business-card-foil-base.pdf` and `-foil-layer.pdf`: the same card for gold foil. The base is the colour print with the foil areas left empty; the layer is the foil areas alone in solid black (one ink).
+- `crownsmere-business-card-preflight.txt`: every check, measured in the finished files (alignments at 1200 dpi). `tools/brand.py` stops with an error if any check fails. `crownsmere-business-card-proof.png`: both sides as the press will print them, with the trim, bleed and safe lines, beside the gold-foil version.
+- `crownsmere-card-front.png`, `crownsmere-card-back.png` and `crownsmere-digital-card.png`: images to send by email, WhatsApp or LinkedIn. `monogram-vector.svg`: the monogram's outline as vector shapes (99.3% match to the website logo).
+- `crownsmere-estate.vcf`: contact file (vCard 3.0) that phones save in one tap, shown as a company.
+- `email-signature.html`: open it in a browser, press **Copy signature** and paste into Gmail, Outlook or Apple Mail (instructions on the page); `email-signature.txt` for the iPhone. The signature's logo loads from `https://crownsmere.com/assets/img/monogram-sm.png`, so that file must stay on the site; the live site check fails if it goes missing.
+
+To change a detail, edit `CARD` in `tools/brand.py` and run `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 tools/brand.py` (set `CHROMIUM_PATH` to use a Chromium other than Playwright's own). It needs Ghostscript, potrace, qpdf, poppler-utils and the ISO Coated v2 profile (Debian and Ubuntu: `apt install ghostscript potrace qpdf poppler-utils icc-profiles`), and `pip install segno fonttools brotli numpy pypdf zxing-cpp opencv-python-headless`.
 
 ## Design (October 2026 redesign)
 Visitors found the old site far too long on phones: the home page was 16 screens on an iPhone. The redesign keeps the brand (warm cream, navy ink, gold accents, the monogram and serif headings) and makes every page short, calm and easy to act on:
