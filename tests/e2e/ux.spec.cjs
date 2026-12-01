@@ -455,14 +455,20 @@ test('properties: no unapproved inventory is exposed, and Crownsmere stays the c
 });
 
 test('no page or script names a former consultant, and every enquiry address is hello@', async ({request}) => {
-  // Alaa Qadir left Crownsmere in late 2026; the site speaks as Crownsmere Estate.
+  // The site names no individual. A former consultant's names are checked by their SHA-256 fingerprints
+  // (Latin and Arabic spellings), so the names themselves are not kept in this repository.
+  const crypto = require('crypto');
+  const former = new Set(['4994703b76d12bbd6d5f7d5dde8a3dc39016a53869e2124fbd6a5b1bfd77671c',
+    '20bbcc24b6882338607e7dd2afb725cfacb46b03ee06688c02f5fb03ccdb84ec',
+    'c5e5fff3359cd1e11a270c923f6bec4b0bec623d4aa782b5bd68bc1ce375180e']);
+  const named = text => [...new Set(text.toLowerCase().match(/[a-z]+|[\u0600-\u06FF]+/g) || [])]
+    .filter(w => former.has(crypto.createHash('sha256').update(w).digest('hex')));
   const files = ['/', '/properties.html', '/services.html', '/buy.html', '/sell.html', '/rent.html', '/invest.html',
     '/advisory.html', '/about.html', '/students.html', '/students-ar.html', '/contact.html', '/privacy.html', '/404.html',
     '/assets/main.js', '/assets/student.js', '/assets/property.js'];
   for (const f of files) {
     const text = await (await request.get(f)).text();
-    expect(text, f).not.toMatch(/alaa/i);
-    expect(text, f).not.toMatch(/(^|[^؀-ۿ])علا([^؀-ۿ]|$)/);
+    expect(named(text).length, f + ' names a former consultant').toBe(0);
     const addresses = [...new Set(text.match(/[\w.+-]+@crownsmere\.com/g) || [])];
     expect(addresses.filter(a => a !== 'hello@crownsmere.com'), f).toEqual([]);
   }
