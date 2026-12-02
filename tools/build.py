@@ -94,20 +94,23 @@ def ic(name, cls="ic"):
 
 ARROW = ic("arrow", "ic ic-arrow")
 
-def sources(name):
+def sources(name, webp=None):
     """AVIF (smallest) and WebP sources for a photograph, best first."""
     avif = os.path.exists(os.path.join(OUT, "assets", "img", name + ".avif"))
     return ((f'<source type="image/avif" srcset="assets/img/{name}.avif">' if avif else "")
-            + f'<source type="image/webp" srcset="assets/img/{name}.webp">')
+            + f'<source type="image/webp" srcset="assets/img/{webp or name}.webp">')
 
-def pic(name, alt, w, h, cls="", lazy=True, ext="jpg", priority=False):
-    """A <picture> with AVIF and WebP sources and a JPEG/PNG fallback."""
+def pic(name, alt, w, h, cls="", lazy=True, ext="jpg", priority=False, webp=None):
+    """A <picture> with AVIF and WebP sources and a JPEG/PNG fallback (webp: a smaller WebP file to offer)."""
     attrs = f' class="{cls}"' if cls else ""
     load = (' fetchpriority="high"' if priority else "") if not lazy else ' loading="lazy" decoding="async"'
-    return (f'<picture>{sources(name)}'
+    return (f'<picture>{sources(name, webp)}'
             f'<img{attrs} src="assets/img/{name}.{ext}" alt="{alt}" width="{w}" height="{h}"{load}></picture>')
 
-LOGO = lambda lazy=False: pic("monogram-sm", "", 165, 259, lazy=lazy, ext="png")
+# The logo is never shown wider than 31 CSS pixels, so browsers get monogram-xs.webp: monogram.png scaled
+# to 100 x 157 (sharp on 3x screens), 11 KB instead of 22 KB. monogram-sm.png stays as it is: the email
+# signature and the Contact page's watermark use it.
+LOGO = lambda lazy=False: pic("monogram-sm", "", 165, 259, lazy=lazy, ext="png", webp="monogram-xs")
 
 def btn(href, text, kind="primary", arrow=True, extra=""):
     return f'<a class="btn btn-{kind}" href="{href}"{extra}>{text}{ARROW if arrow else ""}</a>'
