@@ -116,3 +116,26 @@ jobs:
                  -H 'Content-Type: application/json; charset=utf-8' --data "$BODY")
           echo "Submitted $(echo "$URLS" | wc -w) pages; IndexNow answered $code (200 or 202 means accepted)"
           cat indexnow.txt 2>/dev/null || true
+
+      - name: Check the links to other sites
+        # Its own step, last, so another site being down never stops the checks or the IndexNow submission
+        # above; it still turns the run red, because a dead link would be on every page.
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set +e
+          fail=0
+          # Traveluxe London, the group Crownsmere Estate is part of, is linked from every page's footer.
+          for url in https://traveluxelondon.com; do
+            host=${url#https://}; host=${host%%/*}
+            echo "$host: A $(dig +short A $host | tr '\n' ' ')/ CNAME $(dig +short CNAME $host | tr '\n' ' ')"
+            out=$(curl -s -L -o /dev/null --max-time 30 -A "Mozilla/5.0 (compatible; Crownsmere site check)" \
+                  -w '%{http_code} %{url_effective}' "$url"); rc=$?
+            if [ $rc -eq 0 ] && [[ "$out" =~ ^2 ]]; then
+              echo "PASS  $url answers: $out"
+            else
+              # curl exit 6: the domain has no address (DNS); 7: nothing listening; 35 or 60: HTTPS certificate problem
+              echo "FAIL  $url does not answer (curl exit $rc, $out)"; fail=1
+            fi
+          done
+          exit $fail

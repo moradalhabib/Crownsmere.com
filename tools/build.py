@@ -23,6 +23,10 @@ PARENT = ("Traveluxe London", "https://traveluxelondon.com")   # Crownsmere Esta
 UPDATED = "1 December 2026"          # the privacy notice's "Last updated" date
 UPDATED_ISO = "2026-12-01"
 SITE_UPDATED_ISO = "2026-12-01"     # when the pages last changed: the sitemap and the pages' structured data
+# The link-preview picture (drawn by tools/share-image.cjs). Raise the version whenever the picture changes:
+# WhatsApp, LinkedIn and Facebook keep their copy of an image address, so a new address makes them fetch it again.
+SHARE_IMAGE_VERSION = "2026-12-02"
+SHARE_IMAGE_ALT = "Crownsmere Estate, part of Traveluxe London: private property consultancy in prime London"
 
 # ---------------------------------------------------------------- search engines
 # Ownership checks for Google Search Console and Bing Webmaster Tools: paste the content value of the
@@ -90,20 +94,23 @@ def ic(name, cls="ic"):
 
 ARROW = ic("arrow", "ic ic-arrow")
 
-def sources(name):
+def sources(name, webp=None):
     """AVIF (smallest) and WebP sources for a photograph, best first."""
     avif = os.path.exists(os.path.join(OUT, "assets", "img", name + ".avif"))
     return ((f'<source type="image/avif" srcset="assets/img/{name}.avif">' if avif else "")
-            + f'<source type="image/webp" srcset="assets/img/{name}.webp">')
+            + f'<source type="image/webp" srcset="assets/img/{webp or name}.webp">')
 
-def pic(name, alt, w, h, cls="", lazy=True, ext="jpg", priority=False):
-    """A <picture> with AVIF and WebP sources and a JPEG/PNG fallback."""
+def pic(name, alt, w, h, cls="", lazy=True, ext="jpg", priority=False, webp=None):
+    """A <picture> with AVIF and WebP sources and a JPEG/PNG fallback (webp: a smaller WebP file to offer)."""
     attrs = f' class="{cls}"' if cls else ""
     load = (' fetchpriority="high"' if priority else "") if not lazy else ' loading="lazy" decoding="async"'
-    return (f'<picture>{sources(name)}'
+    return (f'<picture>{sources(name, webp)}'
             f'<img{attrs} src="assets/img/{name}.{ext}" alt="{alt}" width="{w}" height="{h}"{load}></picture>')
 
-LOGO = lambda lazy=False: pic("monogram-sm", "", 165, 259, lazy=lazy, ext="png")
+# The logo is never shown wider than 31 CSS pixels, so browsers get monogram-xs.webp: monogram.png scaled
+# to 100 x 157 (sharp on 3x screens), 11 KB instead of 22 KB. monogram-sm.png stays as it is: the email
+# signature and the Contact page's watermark use it.
+LOGO = lambda lazy=False: pic("monogram-sm", "", 165, 259, lazy=lazy, ext="png", webp="monogram-xs")
 
 def btn(href, text, kind="primary", arrow=True, extra=""):
     return f'<a class="btn btn-{kind}" href="{href}"{extra}>{text}{ARROW if arrow else ""}</a>'
@@ -224,13 +231,14 @@ def head(title, desc, path, extra_ld=None, og_desc=None, og_locale="en_GB", lang
 {other_locale}<meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{og_desc}">
-<meta property="og:image" content="{SITE}/assets/img/og-image.jpg">
+<meta property="og:image" content="{SITE}/assets/img/og-image.jpg?v={SHARE_IMAGE_VERSION}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Crownsmere Estate: private property search in prime London">
+<meta property="og:image:alt" content="{SHARE_IMAGE_ALT}">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{og_desc}">
-<meta name="twitter:image" content="{SITE}/assets/img/og-image.jpg">
+<meta name="twitter:image" content="{SITE}/assets/img/og-image.jpg?v={SHARE_IMAGE_VERSION}">
+<meta name="twitter:image:alt" content="{SHARE_IMAGE_ALT}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
@@ -747,9 +755,9 @@ about_body = f'''
 <section class="profile-hero">
   <div class="wrap profile">
     <div class="profile-copy">
-      <p class="eyebrow">About {BRAND}</p>
-      <h1>A private London <em>property consultancy.</em></h1>
-      <p class="lede">{BRAND}, part of <a href="{PARENT[1]}">{PARENT[0]}</a>, sources properties in prime London, speaks personally with prospective buyers and tenants, and coordinates introductions to appointed sales and letting agents.</p>
+      <p class="eyebrow">About us</p>
+      <h1>Crownsmere <em>Estate.</em></h1>
+      <p class="lede">A private property consultancy in prime London, part of <a href="{PARENT[1]}">{PARENT[0]}</a>. We source properties, speak personally with prospective buyers and tenants, and coordinate introductions to appointed sales and letting agents.</p>
       <ul class="tags tags-sm"><li>Personal service</li><li>Prime London</li><li>Buyers, tenants and owners</li><li>Enquiries in English and Arabic</li></ul>
       <div class="btn-row">
         {btn("contact.html", "Share your brief")}

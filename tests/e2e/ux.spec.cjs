@@ -240,7 +240,8 @@ test('about: the firm, how it works, with no named person and nothing invented',
   await expect(page.locator('.tile[href="about.html"]')).toContainText('About us');
   await page.goto('/about.html');
   await expect(page).toHaveTitle(/^About Crownsmere Estate/);
-  await expect(page.locator('h1')).toContainText('property consultancy');
+  await expect(page.locator('h1')).toHaveText('Crownsmere Estate.');
+  await expect(page.locator('.profile-copy .lede')).toContainText('private property consultancy');
   await expect(page.locator('#story-title')).toHaveText('Not a typical estate agency.');
   for (const quality of ['A personal service', 'Well connected', 'Personal introductions', 'Client care', 'Complete discretion']) {
     await expect(page.locator('.card h3', {hasText: new RegExp(quality, 'i')})).toHaveCount(1);
@@ -485,4 +486,36 @@ test('contact details: the business number and Traveluxe London on every page an
   const org = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).find(x => x['@type'] === 'RealEstateAgent');
   expect(org.telephone).toBe('+447404567902');
   expect(org.parentOrganization).toEqual({'@type': 'Organization', name: 'Traveluxe London', url: 'https://traveluxelondon.com'});
+});
+
+test('link previews: every page shares the same 1200 x 630 picture, described, and the file matches', async ({page, request}) => {
+  let image;
+  for (const [url] of pages) {
+    await page.goto(url);
+    const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+    // A versioned address, so WhatsApp, LinkedIn and Facebook fetch the picture again when it changes.
+    expect(og, url).toMatch(/^https:\/\/crownsmere\.com\/assets\/img\/og-image\.jpg\?v=\d{4}-\d{2}-\d{2}$/);
+    expect(og, url + ' shares a different picture').toBe(image ?? og);
+    image = og;
+    await expect(page.locator('meta[name="twitter:image"]'), url).toHaveAttribute('content', og);
+    await expect(page.locator('meta[property="og:image:width"]'), url).toHaveAttribute('content', '1200');
+    await expect(page.locator('meta[property="og:image:height"]'), url).toHaveAttribute('content', '630');
+    for (const alt of ['meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]']) {
+      await expect(page.locator(alt), url).toHaveAttribute('content', /^Crownsmere Estate, part of Traveluxe London: /);
+    }
+  }
+  const {pathname, search} = new URL(image);
+  const response = await request.get(pathname + search);
+  expect(response.status()).toBe(200);
+  const jpeg = await response.body();
+  // Kept small: WhatsApp has been seen to drop previews whose picture is over about 300 KB.
+  expect(jpeg.length).toBeLessThan(300 * 1024);
+  expect(jpeg.readUInt16BE(0), 'a JPEG file').toBe(0xffd8);
+  // The frame header (SOF0-SOF15, other than DHT, JPG and DAC) holds the picture's height and width.
+  let size;
+  for (let i = 2; i + 9 < jpeg.length && !size; i += 2 + jpeg.readUInt16BE(i + 2)) {
+    const marker = jpeg[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) size = [jpeg.readUInt16BE(i + 7), jpeg.readUInt16BE(i + 5)];
+  }
+  expect(size).toEqual([1200, 630]);
 });
