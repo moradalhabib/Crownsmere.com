@@ -23,6 +23,10 @@ PARENT = ("Traveluxe London", "https://traveluxelondon.com")   # Crownsmere Esta
 UPDATED = "1 December 2026"          # the privacy notice's "Last updated" date
 UPDATED_ISO = "2026-12-01"
 SITE_UPDATED_ISO = "2026-12-01"     # when the pages last changed: the sitemap and the pages' structured data
+# The link-preview picture (drawn by tools/share-image.cjs). Raise the version whenever the picture changes:
+# WhatsApp, LinkedIn and Facebook keep their copy of an image address, so a new address makes them fetch it again.
+SHARE_IMAGE_VERSION = "2026-12-02"
+SHARE_IMAGE_ALT = "Crownsmere Estate, part of Traveluxe London: private property consultancy in prime London"
 
 # ---------------------------------------------------------------- search engines
 # Ownership checks for Google Search Console and Bing Webmaster Tools: paste the content value of the
@@ -224,13 +228,14 @@ def head(title, desc, path, extra_ld=None, og_desc=None, og_locale="en_GB", lang
 {other_locale}<meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{og_desc}">
-<meta property="og:image" content="{SITE}/assets/img/og-image.jpg">
+<meta property="og:image" content="{SITE}/assets/img/og-image.jpg?v={SHARE_IMAGE_VERSION}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Crownsmere Estate: private property search in prime London">
+<meta property="og:image:alt" content="{SHARE_IMAGE_ALT}">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{og_desc}">
-<meta name="twitter:image" content="{SITE}/assets/img/og-image.jpg">
+<meta name="twitter:image" content="{SITE}/assets/img/og-image.jpg?v={SHARE_IMAGE_VERSION}">
+<meta name="twitter:image:alt" content="{SHARE_IMAGE_ALT}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
