@@ -360,7 +360,7 @@ h3 { font-weight: 400; }
   .page-services .tile :is(h2,h3) { font-size:28px; }
   .profile-hero { padding:47px 0 44px; }
   .profile { grid-template-columns:1fr; gap:30px; }
-  .profile-copy h1 { font-size:clamp(75px,16vw,110px); }
+  .profile-copy h1 { font-size:clamp(48px,16vw,110px); }  /* a 48px floor keeps "Crownsmere" inside a 320px screen */
   .profile-copy .lede { font-size:17px; }
   .profile-media { max-height:450px; aspect-ratio:1.25; box-shadow:none; }
   .page-contact .enquiry { gap:22px; }

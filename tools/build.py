@@ -747,9 +747,9 @@ about_body = f'''
 <section class="profile-hero">
   <div class="wrap profile">
     <div class="profile-copy">
-      <p class="eyebrow">About {BRAND}</p>
-      <h1>A private London <em>property consultancy.</em></h1>
-      <p class="lede">{BRAND}, part of <a href="{PARENT[1]}">{PARENT[0]}</a>, sources properties in prime London, speaks personally with prospective buyers and tenants, and coordinates introductions to appointed sales and letting agents.</p>
+      <p class="eyebrow">About us</p>
+      <h1>Crownsmere <em>Estate.</em></h1>
+      <p class="lede">A private property consultancy in prime London, part of <a href="{PARENT[1]}">{PARENT[0]}</a>. We source properties, speak personally with prospective buyers and tenants, and coordinate introductions to appointed sales and letting agents.</p>
       <ul class="tags tags-sm"><li>Personal service</li><li>Prime London</li><li>Buyers, tenants and owners</li><li>Enquiries in English and Arabic</li></ul>
       <div class="btn-row">
         {btn("contact.html", "Share your brief")}

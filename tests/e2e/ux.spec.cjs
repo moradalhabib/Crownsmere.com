@@ -240,7 +240,8 @@ test('about: the firm, how it works, with no named person and nothing invented',
   await expect(page.locator('.tile[href="about.html"]')).toContainText('About us');
   await page.goto('/about.html');
   await expect(page).toHaveTitle(/^About Crownsmere Estate/);
-  await expect(page.locator('h1')).toContainText('property consultancy');
+  await expect(page.locator('h1')).toHaveText('Crownsmere Estate.');
+  await expect(page.locator('.profile-copy .lede')).toContainText('private property consultancy');
   await expect(page.locator('#story-title')).toHaveText('Not a typical estate agency.');
   for (const quality of ['A personal service', 'Well connected', 'Personal introductions', 'Client care', 'Complete discretion']) {
     await expect(page.locator('.card h3', {hasText: new RegExp(quality, 'i')})).toHaveCount(1);
